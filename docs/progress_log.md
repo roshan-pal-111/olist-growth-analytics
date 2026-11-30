@@ -9,9 +9,9 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 1
-- Current step: Setup (before Step 1)
-- Next planned task: Mon 30 Nov - install tools, create GitHub repo, set up Claude Project
-- Overall: not started
+- Current step: Setup complete
+- Next planned task: Tue 1 Dec - SQL basics and pandas exploration
+- Overall: started
 
 ---
 
