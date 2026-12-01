@@ -9,8 +9,8 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 1
-- Current step: Setup complete
-- Next planned task: Tue 1 Dec - SQL basics and pandas exploration
+- Current step: Pre-Step 1 doneSetup complete
+- Next planned task: Wed 2 Dec - Step 1a, write 01_schema.sql
 - Overall: started
 
 ---
@@ -48,3 +48,20 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - none
 - Key numbers found: none yet
 - Next session first task: Tue 1 Dec - SQL basics, explore the 9 CSVs in pandas, save head() of each table
+
+### Tue 1 Dec 2026 - Day 2 - Pre-Step 1: SQL basics and CSV exploration
+- Hours spent: 3
+- Done:
+  - Explored all 9 CSVs in pandas with python/explore.py (shape, nulls)
+  - Saved first 5 rows of each table to docs/sample_rows.md
+  - Learned SELECT, WHERE, ORDER BY, LIMIT, COUNT, GROUP BY, HAVING, DISTINCT
+  - Learned INNER JOIN vs LEFT JOIN on practice tables
+- In progress:
+  - none
+- Blocked (and why):
+  - none
+- Key numbers found:
+  - Row counts: customers 99,441; geolocation 1,000,163; order_items 112,650; order_payments 103,886; order_reviews 99,224; orders 99,441; products 32,951; sellers 3,095; category_translation 71
+  - Nulls in orders: approved 160, carrier date 1,783, customer delivery date 2,965
+  - Products: 610 rows with no category name
+- Next session first task: Wed 2 Dec - Step 1a: data types, PRIMARY KEY, FOREIGN KEY, write 01_schema.sql
