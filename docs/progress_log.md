@@ -9,8 +9,8 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 1
-- Current step: Pre-Step 1 doneSetup complete
-- Next planned task: Wed 2 Dec - Step 1a, write 01_schema.sql
+- Current step: Step 1a done
+- Next planned task: Thu 3 Dec - Step 1b, load_data.py
 - Overall: started
 
 ---
@@ -65,3 +65,17 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Nulls in orders: approved 160, carrier date 1,783, customer delivery date 2,965
   - Products: 610 rows with no category name
 - Next session first task: Wed 2 Dec - Step 1a: data types, PRIMARY KEY, FOREIGN KEY, write 01_schema.sql
+
+### Wed 2 Dec 2026 - Day 3 - Step 1a: Schema design
+- Hours spent: 3
+- Done:
+  - Learned data types, PRIMARY KEY, FOREIGN KEY, composite keys
+  - Wrote sellers and products myself; reviewed and fixed orders, order_items, order_payments
+  - 01_schema.sql runs in pgAdmin; all 9 tables created in olist
+  - Pushed to GitHub
+- In progress:
+  - none
+- Blocked (and why):
+  - none
+- Key numbers found: none (schema only, tables are empty)
+- Next session first task: Thu 3 Dec - Step 1b, write python/load_data.py, load all CSVs, compare row counts
