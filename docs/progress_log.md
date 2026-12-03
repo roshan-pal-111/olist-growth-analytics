@@ -9,8 +9,8 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 1
-- Current step: Step 1a done
-- Next planned task: Thu 3 Dec - Step 1b, load_data.py
+- Current step: Step 1b done
+- Next planned task: Fri 4 Dec, Step 1c and 2a.
 - Overall: started
 
 ---
@@ -79,3 +79,19 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - none
 - Key numbers found: none (schema only, tables are empty)
 - Next session first task: Thu 3 Dec - Step 1b, write python/load_data.py, load all CSVs, compare row counts
+
+### Thu 3 Dec 2026 - Day 4 - Step 1b: Load data
+- Hours spent: [your actual hours]
+- Done:
+  - Wrote python/load_data.py (.env credentials, SQLAlchemy engine, TRUNCATE then re-load, parents before children, date parsing, Int64 for products)
+  - Loaded all 9 tables; no foreign key errors
+  - verify_counts(): CSV vs DB counts all PASS
+  - Spot-checks: date types OK, nulls preserved (160 / 1,783 / 2,965)
+- In progress:
+  - none (Step 1c ER diagram is next)
+- Blocked (and why):
+  - none
+- Key numbers found:
+  - customers: 99,441 customer_id rows, 96,096 distinct customer_unique_id
+  - Final DB row counts equal CSV counts for all 9 tables
+- Next session first task: Fri 4 Dec - Step 1c ER diagram (dbdiagram.io), learn JOINs, start cleaning audit
