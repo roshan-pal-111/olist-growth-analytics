@@ -16,13 +16,13 @@ Update at the end of every session and re-upload (replace the old version).
 | 8	| 2 Dec	| products	Weight and size columns may hold decimals |	n/a |	NUMERIC(10,2) for measurements, INTEGER for  |	Avoids load failures on decimal  |
 | 9 | 2 Dec |	order_items, order_payments| Both have composite primary keys |	n/a|	PK (order_id, order_item_id) and (order_id, payment_sequential) |	One order has many items and many payments|
 | 10 |	2 Dec |	geolocation	| Many rows per zip prefix, no unique column |	n/a |	No PK, no FKs |	Not needed for core analysis|
-11	3 Dec	load_data.py	Load method and re-runs	all 9 tables	Append into my own schema, TRUNCATE first	Keeps my keys and types; re-runs don't duplicate rows
-12	3 Dec	all tables	Foreign keys on load	0 orphan rows	None needed	Every child key found its parent
-13	3 Dec	customers	customer_unique_id repeats across customer_id	99,441 customer_ids vs 96,096 people	Use customer_unique_id for all customer logic	customer_id is per order; using it would hide repeat buyers
-14	3 Dec	orders	Status mix: 96,478 delivered, 2,963 other (shipped 1,107; canceled 625; unavailable 609; invoiced 314; processing 301; created 5; approved 2)	2,963 non-delivered	Keep all rows in the table; filter order_status = 'delivered' in analysis views	Analysis population per kpi_definitions; other statuses counted separately
-15	3 Dec	orders	Status delivered but no order_delivered_customer_date	8	Keep for revenue; exclude from delivery and delay analysis (filter order_delivered_customer_date IS NOT NULL there)	Revenue needs no delivery date; delay needs one
-16	3 Dec	orders	Status canceled but has a delivery date	6	No action; already excluded by order_status = 'delivered'	Contradictory rows, but outside the analysis population
-17	3 Dec	orders	2,965 null delivery dates explained by status	2,965	Closes decision 4: 2,957 are non-delivered orders, 8 are delivered	Nulls are expected for orders that never arrived
+| 11 | 3 Dec | load_data.py | Load method and re-runs | all 9 tables | Append into my own schema, TRUNCATE first | Keeps my keys and types; re-runs don't duplicate rows |
+| 12 | 3 Dec | all tables | Foreign keys on load | 0 orphan rows | None needed | Every child key found its parent |
+| 13 | 3 Dec | customers | customer_unique_id repeats across customer_id | 99,441 customer_ids vs 96,096 people | Use customer_unique_id for all customer logic | customer_id is per order; using it would hide repeat buyers |
+| 14 | 3 Dec | orders | Status mix: 96,478 delivered, 2,963 other (shipped 1,107; canceled 625; unavailable 609; invoiced 314; processing 301; created 5; approved 2) | 2,963 non-delivered | Keep all rows in the table; filter order_status = 'delivered' in analysis views | Analysis population per kpi_definitions; other statuses counted separately |
+| 15 | 3 Dec | orders | Status delivered but no order_delivered_customer_date | 8 | Keep for revenue; exclude from delivery and delay analysis (filter order_delivered_customer_date IS NOT NULL there) | Revenue needs no delivery date; delay needs one |
+| 16 | 3 Dec | orders | Status canceled but has a delivery date | 6 | No action; already excluded by order_status = 'delivered' | Contradictory rows, but outside the analysis population |
+| 17 | 3 Dec | orders | 2,965 null delivery dates explained by status | 2,965 | Closes decision 4: 2,957 are non-delivered orders, 8 are delivered | Nulls are expected for orders that never arrived |
 | 18 | 3 Dec | orders | The 8 delivered orders with no delivery date: 7 have a carrier date, 1 has none (2d858f45...); all 8 have an estimated delivery date; 5 of 8 purchased Jun-Jul 2018 | 8 | Confirms #15: keep for revenue, exclude from delivery analysis | Looks like a missing delivery record, not a cancelled order (interpretation, not proven) |
 ---
 
