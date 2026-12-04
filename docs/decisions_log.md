@@ -41,4 +41,5 @@ Update at the end of every session and re-upload (replace the old version).
 ## Definitions that changed (log any change to kpi definitions here)
 
 | Date | Metric | Old definition | New definition | Why |
+|------|--------|----------------|----------------|-----|
 | 4 Dec | Analysis window | Expected Jan 2017 to Aug 2018, [TBD] | Jan 2017 to Aug 2018 confirmed | Monthly counts: 2016 sparse (329 orders, Nov missing), Sep-Oct 2018 only 20 orders and none delivered |
