@@ -9,9 +9,9 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 1
-- Current step: Step 1b done
-- Next planned task: Fri 4 Dec, Step 1c and 2a.
-- Overall: started
+- Current step: Step 2a done (audit), 2b in progress (views)
+- Next planned task: Sat 5 Dec, Step 2b and 3a.
+- Overall: on track
 
 ---
 
@@ -95,3 +95,24 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - customers: 99,441 customer_id rows, 96,096 distinct customer_unique_id
   - Final DB row counts equal CSV counts for all 9 tables
 - Next session first task: Fri 4 Dec - Step 1c ER diagram (dbdiagram.io), learn JOINs, start cleaning audit
+
+### Fri 4 Dec 2026 - Day 5 - Step 1c and 2a: ER diagram, JOINs, cleaning audit
+- Hours spent: 3
+- Done:
+  - ER diagram drawn in dbdiagram.io (9 tables, 6 FKs plus 1 logical join), saved to docs/er_diagram.png
+  - INNER vs LEFT JOIN practised on temp tables, then on real data (112,650 items vs 111,023 with INNER JOIN)
+  - Audit of order_reviews, order_payments, order_items; orders without items or payments
+  - Created view order_review_summary in sql/02_cleaning.sql, verified (98,673 rows = 98,673 orders; LEFT JOIN from orders stays 99,441)
+  - Confirmed analysis window Jan 2017 to Aug 2018 and updated kpi_definitions.md
+  - Decisions 19-30 logged; everything pushed to GitHub
+- In progress:
+  - 02_cleaning.sql has only 1 view so far (order_payment_summary and clean_orders still to write)
+  - Illogical date checks not started
+- Blocked (and why):
+  - none
+- Key numbers found:
+  - 1,627 order items lose their category under INNER JOIN (1,603 no category, 24 untranslated)
+  - 547 orders have 2+ reviews; 768 orders have no review; 156 ties on latest date, 31 of them with different scores
+  - 2,961 orders have 2+ payment rows; 775 orders have no items (none delivered); 1 delivered order has no payment (3 items, 134.97)
+  - Analysis window: Jan 2017 to Aug 2018 (2016 sparse, Sep-Oct 2018 none delivered)
+- Next session first task: Sat 5 Dec - illogical date checks, then views order_payment_summary and clean_orders, then Step 3 KPIs
