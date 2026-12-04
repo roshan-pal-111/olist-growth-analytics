@@ -6,7 +6,7 @@ If a definition changes, edit this file, log the change in decisions_log.md, and
 | Metric | Definition |
 |--------|-----------|
 | Analysis population | Orders with order_status = 'delivered' for revenue, delivery and review analysis. Other statuses are counted separately and not mixed in. |
-| Analysis window | Full months only. Expected: Jan 2017 to Aug 2018. CONFIRM with MIN/MAX dates and monthly order counts, then write the final window here: [TBD] |
+| Analysis window | Jan 2017 to Aug 2018 (20 full months). Confirmed by monthly counts: 2016 has only 3 sparse months (329 orders), Sep-Oct 2018 have 20 orders and 0 delivered. |
 | Order month | DATE_TRUNC('month', order_purchase_timestamp) |
 | Revenue | SUM(price) from order_items for delivered orders (freight excluded). GMV = SUM(price + freight_value). Cross-check against SUM(payment_value) and explain any gap. |
 | Order count | COUNT(DISTINCT order_id) |
