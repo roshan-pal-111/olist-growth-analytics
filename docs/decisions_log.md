@@ -24,6 +24,7 @@ Update at the end of every session and re-upload (replace the old version).
 | 16 | 3 Dec | orders | Status canceled but has a delivery date | 6 | No action; already excluded by order_status = 'delivered' | Contradictory rows, but outside the analysis population |
 | 17 | 3 Dec | orders | 2,965 null delivery dates explained by status | 2,965 | Closes decision 4: 2,957 are non-delivered orders, 8 are delivered | Nulls are expected for orders that never arrived |
 | 18 | 3 Dec | orders | The 8 delivered orders with no delivery date: 7 have a carrier date, 1 has none (2d858f45...); all 8 have an estimated delivery date; 5 of 8 purchased Jun-Jul 2018 | 8 | Confirms #15: keep for revenue, exclude from delivery analysis | Looks like a missing delivery record, not a cancelled order (interpretation, not proven) |
+| 19 | 4 Dec | ER diagram | products to category_translation is drawn as a Ref but has no FK in the database | n/a | Keep the Ref in the diagram, add a Note on products and a README line | Diagram shows the real join path without claiming a constraint exists |
 ---
 
 ## Definitions that changed (log any change to kpi definitions here)
