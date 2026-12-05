@@ -9,13 +9,13 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 1
-- Current step: Step 2a done (audit), 2b in progress (views)
-- Next planned task: Sat 5 Dec, Step 2b and 3a.
-- Overall: on track
+- Current step: Step 2 done (all 4 views built and verified). Step 3a done (monthly KPIs, categories, states, payments, reconciliation). Step 3b not started.
+- Next planned task: Sun 6 Dec, Step 3b: seller ranking, then final reconciliation write-up, push to GitHub.
+- Overall: on track, slightly ahead of plan
 
 ---
 
-## Session entries (newest at the top)
+## Session entries (newest at the bottom)
 
 ### [Date] - Day [n] - Step [x]: [name]
 - Hours spent: [h]
