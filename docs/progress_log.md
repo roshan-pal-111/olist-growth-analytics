@@ -116,3 +116,23 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - 2,961 orders have 2+ payment rows; 775 orders have no items (none delivered); 1 delivered order has no payment (3 items, 134.97)
   - Analysis window: Jan 2017 to Aug 2018 (2016 sparse, Sep-Oct 2018 none delivered)
 - Next session first task: Sat 5 Dec - illogical date checks, then views order_payment_summary and clean_orders, then Step 3 KPIs
+
+### Sat 5 Dec 2026 - Day 6 - Step 2b and 3a: Cleaning views and first KPIs
+- Hours spent: 3
+- Done:
+  - Illogical date checks on delivered orders (188 carrier-date issues, none in customer dates)
+  - Views created and verified: order_payment_summary, order_revenue, clean_orders
+  - 03_kpi_queries.sql: monthly orders/revenue/AOV, top 10 categories, revenue by state, payment split, reconciliation
+  - Category and state breakdowns each sum to 13,181,027.13
+  - Decisions 31-39 logged
+  - Optional: order-level split of the 2,755.43 gap
+- In progress:
+  - Seller ranking (Step 3b)
+- Blocked (and why):
+  - none
+- Key numbers found:
+  - clean_orders: 96,211 delivered orders, 93,104 customers, revenue 13,181,027.13, AOV about 137.00
+  - Top 3 states = 63.40% of revenue; top 10 categories = about 62.5%
+  - Card + boleto = about 96% of payment value
+  - GMV 15,373,120.01 vs paid 15,375,875.44 (gap 2,755.43)
+- Next session first task: Sun 6 Dec - Step 3b: seller ranking, then push everything to GitHub
