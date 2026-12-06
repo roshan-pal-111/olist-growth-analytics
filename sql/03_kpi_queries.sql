@@ -104,3 +104,118 @@ SELECT COUNT(*) FILTER (WHERE total_paid - (items_revenue + freight) >  0.01) AS
        ROUND(SUM(total_paid - (items_revenue + freight))
              FILTER (WHERE total_paid - (items_revenue + freight) < -0.01), 2) AS sum_underpaid
 FROM clean_orders;
+
+
+-- =====================================================
+-- KPI 6a: Top 10 sellers by revenue
+-- Uses order_items.price (item level), NOT clean_orders.items_revenue,
+-- because an order can contain items from several sellers (decision 40).
+-- clean_orders is joined only as a filter (delivered, in window).
+-- Checked: 2,945 sellers sum to 13,181,027.13 (see 6b)
+-- Top seller = 226,987.93 (1.72% of revenue); top 10 about 13.3%
+-- =====================================================
+SELECT oi.seller_id,
+       s.seller_state,
+       COUNT(DISTINCT oi.order_id)               AS orders,
+       COUNT(*)                                  AS items_sold,
+       ROUND(SUM(oi.price), 2)                   AS revenue,
+       ROUND(100.0 * SUM(oi.price)
+             / SUM(SUM(oi.price)) OVER (), 2)    AS revenue_share_pct
+FROM order_items oi
+JOIN clean_orders co ON co.order_id = oi.order_id
+JOIN sellers s       ON s.seller_id = oi.seller_id
+GROUP BY oi.seller_id, s.seller_state
+ORDER BY revenue DESC
+LIMIT 10;
+
+-- =====================================================
+-- KPI 6b: Reconciliation, seller revenue vs company revenue
+-- Checked: 2,945 sellers, total 13,181,027.13 = clean_orders revenue
+-- =====================================================
+WITH seller_rev AS (
+    SELECT oi.seller_id, SUM(oi.price) AS revenue
+    FROM order_items oi
+    JOIN clean_orders co ON co.order_id = oi.order_id
+    GROUP BY oi.seller_id
+)
+SELECT COUNT(*)               AS sellers,
+       ROUND(SUM(revenue), 2) AS total_revenue
+FROM seller_rev;
+
+-- =====================================================
+-- KPI 6c: Seller summary, one row per seller, ranked by revenue
+-- Revenue is item level; review and delay are order level.
+-- Separate CTEs, joined at seller level only (decision 45).
+-- Only sellers with 30+ delivered orders are ranked (decisions 44, 46).
+-- Multi-seller orders share the review and delay (decision 41).
+-- Orders with no delivery date are left out of delay only (decision 42).
+-- Late = delay > 0; late_pct shown next to avg_delay_days (decision 43).
+-- Checked: top 10 matches 6a; e.g. 4a3c...: 1,772 orders, 3.85, -9.53, 9.71%
+-- =====================================================
+WITH seller_rev AS (
+    SELECT oi.seller_id,
+           COUNT(DISTINCT oi.order_id) AS orders,
+           ROUND(SUM(oi.price), 2)     AS revenue
+    FROM order_items oi
+    JOIN clean_orders co ON co.order_id = oi.order_id
+    GROUP BY oi.seller_id
+),
+seller_orders AS (
+    SELECT DISTINCT oi.seller_id, oi.order_id
+    FROM order_items oi
+    JOIN clean_orders co ON co.order_id = oi.order_id
+),
+order_delay AS (
+    SELECT o.order_id,
+           o.order_delivered_customer_date::date
+         - o.order_estimated_delivery_date::date AS delay_days
+    FROM orders o
+    JOIN clean_orders co ON co.order_id = o.order_id
+    WHERE o.order_delivered_customer_date IS NOT NULL
+),
+seller_quality AS (
+    SELECT so.seller_id,
+           ROUND(AVG(co.review_score), 2)  AS avg_review,
+           ROUND(AVG(d.delay_days), 2)     AS avg_delay_days,
+           ROUND(100.0 * COUNT(*) FILTER (WHERE d.delay_days > 0)
+                 / COUNT(d.delay_days), 2) AS late_pct
+    FROM seller_orders so
+    JOIN clean_orders co    ON co.order_id = so.order_id
+    LEFT JOIN order_delay d ON d.order_id  = so.order_id
+    GROUP BY so.seller_id
+)
+SELECT r.seller_id, s.seller_state, r.orders, r.revenue,
+       q.avg_review, q.avg_delay_days, q.late_pct,
+       RANK() OVER (ORDER BY r.revenue DESC) AS revenue_rank
+FROM seller_rev r
+JOIN seller_quality q ON q.seller_id = r.seller_id
+JOIN sellers s        ON s.seller_id = r.seller_id
+WHERE r.orders >= 30
+ORDER BY revenue_rank
+LIMIT 10;
+
+-- =====================================================
+-- KPI 6d: Coverage of the 30-order rule
+-- Checked: 625 of 2,945 sellers have 30+ orders and bring 77.16% of revenue
+-- =====================================================
+WITH seller_rev AS (
+    SELECT oi.seller_id,
+           COUNT(DISTINCT oi.order_id) AS orders,
+           SUM(oi.price)               AS revenue
+    FROM order_items oi
+    JOIN clean_orders co ON co.order_id = oi.order_id
+    GROUP BY oi.seller_id
+)
+SELECT COUNT(*) FILTER (WHERE orders >= 30)                AS sellers_30_plus,
+       ROUND(100.0 * SUM(revenue) FILTER (WHERE orders >= 30)
+             / SUM(revenue), 2)                            AS pct_revenue_from_30_plus
+FROM seller_rev;
+
+-- =====================================================
+-- KPI 6e: Delivered orders in the window with no delivery date
+-- Checked: 8 orders (decisions 15, 42)
+-- =====================================================
+SELECT COUNT(*) AS orders_without_delivery_date
+FROM clean_orders co
+JOIN orders o ON o.order_id = co.order_id
+WHERE o.order_delivered_customer_date IS NULL;
