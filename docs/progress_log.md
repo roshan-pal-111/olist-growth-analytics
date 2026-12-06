@@ -8,9 +8,9 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
-- Current week: 1
-- Current step: Step 2 done (all 4 views built and verified). Step 3a done (monthly KPIs, categories, states, payments, reconciliation). Step 3b not started.
-- Next planned task: Sun 6 Dec, Step 3b: seller ranking, then final reconciliation write-up, push to GitHub.
+- Current week: 2
+- Current step: Step 3 done. Week 1 checkpoint passed.
+- Next planned task: Mon 7 Dec, window function basics, then Step 4 (MoM growth, running total, top seller per category).
 - Overall: on track, slightly ahead of plan
 
 ---
@@ -136,3 +136,25 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Card + boleto = about 96% of payment value
   - GMV 15,373,120.01 vs paid 15,375,875.44 (gap 2,755.43)
 - Next session first task: Sun 6 Dec - Step 3b: seller ranking, then push everything to GitHub
+
+### Sun 6 Dec 2026 - Day 7 - Step 3b: Seller KPIs and final reconciliation
+- Hours spent: 3
+- Done:
+  - Seller revenue and orders (item-level price, clean_orders as filter only)
+  - Seller revenue reconciled: 2,945 sellers sum to 13,181,027.13
+  - Seller review score, seller delay and late %, combined seller summary with RANK
+  - 30-order minimum rule for quality rankings; coverage checked
+  - KPI 6a to 6e saved in 03_kpi_queries.sql with "Checked:" comments
+  - Decisions 40-46 logged
+  - Pushed to GitHub
+- In progress:
+  - none
+- Blocked (and why):
+  - none
+- Key numbers found:
+  - 2,945 sellers with delivered sales; top seller 226,987.93 (1.72%); top 10 sellers about 13.3% of revenue
+  - 1,272 multi-seller orders (about 1.3%)
+  - 625 sellers have 30+ orders and bring 77.16% of revenue
+  - 8 delivered orders in the window have no delivery date
+  - Busiest sellers deliver about 9.5 to 13 days before the estimate on average, yet 5% to 10.5% of their orders are late
+- Next session first task: Mon 7 Dec - window function basics on a 5-row example (ROW_NUMBER, RANK, DENSE_RANK, LAG, SUM OVER)

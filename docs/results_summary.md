@@ -23,3 +23,9 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Top 3 states share of revenue (SP, RJ, MG) | 63.40% | KPI 3 | 5 Dec |
 | Top 10 categories share of revenue | about 62.5% | KPI 2 | 5 Dec |
 | Card + boleto share of payment value | about 96% | KPI 4 | 5 Dec |
+| Sellers with delivered sales in the window | 2,945 (of 3,095 in the table) | KPI 6b | 6 Dec |
+| Top seller revenue and share | 226,987.93 (1.72%) | KPI 6a | 6 Dec |
+| Top 10 sellers share of revenue | about 13.3% | KPI 6a | 6 Dec |
+| Multi-seller orders | 1,272 (about 1.3% of 96,211) | decision 41 | 6 Dec |
+| Sellers with 30+ delivered orders | 625 (77.16% of revenue) | KPI 6d | 6 Dec |
+| Delivered orders in the window with no delivery date | 8 | KPI 6e | 6 Dec |
