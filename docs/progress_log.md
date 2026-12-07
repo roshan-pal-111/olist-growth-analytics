@@ -8,11 +8,13 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
-- Current week: 2
-- Current step: Step 3 done. Week 1 checkpoint passed.
-- Next planned task: Mon 7 Dec, window function basics, then Step 4 (MoM growth, running total, top seller per category).
-- Overall: on track, slightly ahead of plan
+## Current status (keep this block updated)
 
+- Current week: 2
+- Current step: Step 4 prep done (window function basics). Step 4a starts Tue 8 Dec.
+- Next planned task: Tue 8 Dec, redo the RANK tie exercise (5 min), then Step 4a: final MoM growth, running total, top seller per category with RANK.
+- Open gap: RANK vs DENSE_RANK tie logic not yet solid (exercise 500/400/400/400/300 unanswered)
+- Overall: on track
 ---
 
 ## Session entries (newest at the bottom)
@@ -158,3 +160,20 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - 8 delivered orders in the window have no delivery date
   - Busiest sellers deliver about 9.5 to 13 days before the estimate on average, yet 5% to 10.5% of their orders are late
 - Next session first task: Mon 7 Dec - window function basics on a 5-row example (ROW_NUMBER, RANK, DENSE_RANK, LAG, SUM OVER)
+
+---
+
+### Mon 7 Dec 2026 - Day 8 - Step 4 prep: Window function basics
+- Hours spent: 2
+- Done:
+  - Practised ROW_NUMBER, RANK, DENSE_RANK on a 5-row temp table with a tie
+  - LAG for MoM growth and SUM OVER for running total and percent of total (practice table)
+  - Ran MoM growth + running total on Olist clean_orders (20 rows, last running total 13,181,027.13 matches KPI 1)
+- In progress:
+  - RANK vs DENSE_RANK tie logic not yet solid (400/400/400/300 exercise unanswered)
+- Blocked (and why):
+  - none
+- Key numbers found:
+  - Peak month Nov 2017: 987,765.37 (+52.4% MoM); Dec 2017 -26.5%
+  - Revenue flat to slightly down Jun-Aug 2018
+- Next session first task: Tue 8 Dec - redo RANK tie exercise, then Step 4a (MoM growth, running total, top seller per category with RANK)
