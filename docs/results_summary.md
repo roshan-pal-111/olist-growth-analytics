@@ -1,7 +1,3 @@
-# Results Summary - Olist E-commerce Growth Analytics
-
-Key numbers found so far. Update at the end of each week.
-Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 
 # Results Summary - Olist E-commerce Growth Analytics
 
@@ -29,3 +25,6 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Multi-seller orders | 1,272 (about 1.3% of 96,211) | decision 41 | 6 Dec |
 | Sellers with 30+ delivered orders | 625 (77.16% of revenue) | KPI 6d | 6 Dec |
 | Delivered orders in the window with no delivery date | 8 | KPI 6e | 6 Dec |
+| Peak month | Nov 2017, 987,765.37 (+52.4% MoM) | KPI 7 | 8 Dec |
+| Revenue trend 2018 | Flat: 826k to 978k a month; Jun-Aug 856k, 868k, 839k | KPI 7 | 8 Dec |
+| Top seller share of category (range in top 10 categories) | 4.8% (housewares) to 21.9% (cool_stuff, garden_tools) | KPI 8 | 8 Dec |

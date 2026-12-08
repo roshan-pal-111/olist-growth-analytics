@@ -55,6 +55,9 @@ Update at the end of every session and re-upload (replace the old version).
 | 47 | 7 Dec | clean_orders, monthly revenue | MoM growth via LAG relies on row order, not calendar months | 20 months | Safe to use LAG: all 20 months Jan 2017 to Aug 2018 are present. First month's growth stays NULL | A missing month would make LAG compare the wrong months |
 | 48 | 7 Dec | clean_orders, monthly revenue | Running total check: last value 13,181,027.13 | 96,211 orders | Accept; use ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW explicitly | Equals KPI 1 total; explicit ROWS frame avoids RANGE tie behaviour |
 | 49 | 7 Dec | monthly revenue | Nov 2017 peak 987,765.37 (+52.4%), Dec 2017 -26.5% | 2 months | Report as a seasonal spike, not a trend. Cause not proven | Do not attribute to Black Friday without evidence |
+| 50 | 8 Dec | clean_orders, monthly revenue | Early-2017 MoM growth is huge (Feb +109.5%, Mar +53.4%) off a small Jan base (111,798.36) | 3 months | Report as marketplace ramp-up, not a trend. Quote 2018 growth (flat, -12.4% to +1.4% Jun-Aug) for the current picture | Percent growth off a tiny base misleads |
+| 51 | 8 Dec | KPI 7 | Final MoM + running total query: two CTEs (monthly, with_prev), LAG written once, prev_revenue shown | 20 months | Keep this version in 03_kpi_queries.sql | Easier to read and verify; last running_total 13,181,027.13 equals KPI 1 |
+| 52 | 8 Dec | KPI 8, order_items, category_translation | Top seller per category: RANK over (category, seller) revenue, item-level price, category from LEFT JOIN + COALESCE | 74 categories | Use RANK, keep ties visible; filter rank = 1 outside the CTE | No ties found (74 rows = 74 categories). Share of category ranges from 4.8% to 21.9% in the rows seen |
 ---
 
 ## Definitions that changed (log any change to kpi definitions here)

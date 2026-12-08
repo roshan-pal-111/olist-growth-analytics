@@ -11,9 +11,9 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 2
-- Current step: Step 4 prep done (window function basics). Step 4a starts Tue 8 Dec.
-- Next planned task: Tue 8 Dec, redo the RANK tie exercise (5 min), then Step 4a: final MoM growth, running total, top seller per category with RANK.
-- Open gap: RANK vs DENSE_RANK tie logic not yet solid (exercise 500/400/400/400/300 unanswered)
+- Current step: week 2, Step 4a done
+- Next planned task: Step 4b/5a
+- Open gap: 
 - Overall: on track
 ---
 
@@ -177,3 +177,19 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Peak month Nov 2017: 987,765.37 (+52.4% MoM); Dec 2017 -26.5%
   - Revenue flat to slightly down Jun-Aug 2018
 - Next session first task: Tue 8 Dec - redo RANK tie exercise, then Step 4a (MoM growth, running total, top seller per category with RANK)
+
+### Tue 8 Dec 2026 - Day 9 - Step 4a: MoM growth, running total, top seller per category
+- Hours spent: 1.5
+- Done:
+  - Redid RANK/DENSE_RANK tie exercise: DENSE_RANK tied rows must share a number (1,2,2,2,3). Now solid.
+  - Finalised KPI 7: monthly revenue, MoM growth, running total (two CTEs, LAG once)
+  - Built KPI 8: top seller per category with RANK + PARTITION BY (3 CTE steps)
+  - Verified: 20 months, last running_total 13,181,027.13; 74 categories, no rank-1 ties
+- In progress:
+  - none
+- Blocked (and why):
+  - none
+- Key numbers found:
+  - Nov 2017 peak 987,765.37 (+52.4%); Dec 2017 -26.5%; 2018 flat (0.4% May, -12.4% Jun, +1.4% Jul, -3.4% Aug)
+  - Top seller share of category: health_beauty 6.4%, watches_gifts 17.1%, cool_stuff 21.9%, garden_tools 21.9%
+- Next session first task: Wed 9 Dec - Step 4b and 5a: customer order sequence with ROW_NUMBER, repeat customers, first-purchase month per customer_unique_id

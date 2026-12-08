@@ -219,3 +219,80 @@ SELECT COUNT(*) AS orders_without_delivery_date
 FROM clean_orders co
 JOIN orders o ON o.order_id = co.order_id
 WHERE o.order_delivered_customer_date IS NULL;
+
+
+-- KPI 7: Monthly revenue, MoM growth, running total
+-- Source: clean_orders (one row per order, no joins). LAG is safe: all 20 months present (decision 47).
+-- Checked: 20 rows; last running_total = 13,181,027.13 = KPI 1 total.
+-- Nov 2017 peak 987,765.37 (+52.4%); Dec 2017 -26.5%; 2018 flat (+0.4% May, -3.4% Aug).
+-- Monthly revenue, MoM growth and running total (delivered, Jan 2017 - Aug 2018).
+-- Source: clean_orders (one row per order, so SUM is safe with no joins).
+WITH monthly AS (
+    SELECT order_month,
+           SUM(items_revenue) AS revenue
+    FROM clean_orders
+    GROUP BY order_month
+),
+with_prev AS (
+    SELECT order_month,
+           revenue,
+           LAG(revenue) OVER (ORDER BY order_month) AS prev_revenue   -- NULL for the first month
+    FROM monthly
+)
+SELECT order_month,
+       ROUND(revenue, 2)      AS revenue,
+       ROUND(prev_revenue, 2) AS prev_revenue,
+       ROUND(100.0 * (revenue - prev_revenue)
+             / NULLIF(prev_revenue, 0), 1) AS mom_growth_pct,
+       ROUND(SUM(revenue) OVER (ORDER BY order_month
+                                ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS running_total
+FROM with_prev
+ORDER BY order_month;
+
+
+-- KPI 8: Top seller per category (RANK, PARTITION BY category)
+-- Item-level price; clean_orders as filter only (decision 40).
+-- Checked: 74 rows = 74 categories, no ties at rank 1.
+-- health_beauty top seller 6.4% of category (79,144.90 of 1,229,557.50);
+-- cool_stuff and garden_tools 21.9%; watches_gifts 17.1%.
+
+-- KPI 8: Top seller per category (RANK)
+-- Revenue at ITEM level (order_items.price). clean_orders is only a filter
+-- (delivered, in window), same pattern as KPI 2 and KPI 6a (decision 40).
+WITH category_seller_rev AS (
+    -- Step 1: one row per (category, seller)
+    SELECT COALESCE(t.product_category_name_english,
+                    p.product_category_name,
+                    'unknown')            AS category,      -- decision 20
+           oi.seller_id,
+           COUNT(DISTINCT oi.order_id)    AS orders,
+           SUM(oi.price)                  AS revenue
+    FROM order_items oi
+    JOIN clean_orders co              ON co.order_id   = oi.order_id
+    JOIN products p                   ON p.product_id  = oi.product_id
+    LEFT JOIN category_translation t  ON t.product_category_name = p.product_category_name
+    GROUP BY 1, oi.seller_id
+),
+ranked AS (
+    -- Step 2: rank sellers inside each category
+    SELECT category,
+           seller_id,
+           orders,
+           revenue,
+           RANK() OVER (PARTITION BY category
+                        ORDER BY revenue DESC)       AS revenue_rank,
+           SUM(revenue) OVER (PARTITION BY category) AS category_revenue
+    FROM category_seller_rev
+)
+-- Step 3: keep only rank 1 (filter must be outside the CTE that creates the rank)
+SELECT r.category,
+       r.seller_id,
+       s.seller_state,
+       r.orders,
+       ROUND(r.revenue, 2)                                   AS seller_revenue,
+       ROUND(r.category_revenue, 2)                          AS category_revenue,
+       ROUND(100.0 * r.revenue / r.category_revenue, 1)      AS share_of_category_pct
+FROM ranked r
+JOIN sellers s ON s.seller_id = r.seller_id
+WHERE r.revenue_rank = 1
+ORDER BY r.category_revenue DESC;
