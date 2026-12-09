@@ -11,8 +11,8 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 2
-- Current step: week 2, Step 4a done
-- Next planned task: Step 4b/5a
+- Current step: Step 4b and 5a done
+- Next planned task: Step 5b.
 - Open gap: 
 - Overall: on track
 ---
@@ -193,3 +193,17 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Nov 2017 peak 987,765.37 (+52.4%); Dec 2017 -26.5%; 2018 flat (0.4% May, -12.4% Jun, +1.4% Jul, -3.4% Aug)
   - Top seller share of category: health_beauty 6.4%, watches_gifts 17.1%, cool_stuff 21.9%, garden_tools 21.9%
 - Next session first task: Wed 9 Dec - Step 4b and 5a: customer order sequence with ROW_NUMBER, repeat customers, first-purchase month per customer_unique_id
+
+### Wed 9 Dec 2026 - Day 10 - Step 4b and 5a: Order sequence, repeat rate, cohort month
+- Hours spent: 1
+- Done:
+  - ROW_NUMBER practice (tie-breaker idea); order_seq on clean_orders, verified
+  - Repeat customers and repeat rate
+  - First-purchase month (cohort month) and cohort sizes for 20 months
+- In progress: none
+- Blocked: none
+- Key numbers found:
+  - Order sequence: 93,104 / 2,789 / 227 / 47 / ... sums to 96,211; max 15 orders for one customer
+  - Repeat customers 2,789 of 93,104 = 3.00%; repeat orders 3,107 (3.2% of orders)
+  - Cohorts: Jan 2017 718; Nov 2017 7,061 (largest); 2018 about 5,900 to 6,800 a month; total 93,104
+- Next session first task: Thu 10 Dec - Step 5b: month_index, retention %, export cohort_retention.csv

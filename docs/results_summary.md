@@ -28,3 +28,13 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Peak month | Nov 2017, 987,765.37 (+52.4% MoM) | KPI 7 | 8 Dec |
 | Revenue trend 2018 | Flat: 826k to 978k a month; Jun-Aug 856k, 868k, 839k | KPI 7 | 8 Dec |
 | Top seller share of category (range in top 10 categories) | 4.8% (housewares) to 21.9% (cool_stuff, garden_tools) | KPI 8 | 8 Dec |
+| Total customers (distinct customer_unique_id) | 93,104 | KPI Piece 3 | 9 Dec |
+| Repeat customers (2+ delivered orders) | 2,789 | KPI Piece 3 | 9 Dec |
+| Repeat rate (customers) | 3.00% | KPI Piece 3 | 9 Dec |
+| Repeat orders (order_seq 2 or higher) | 3,107 (3.2% of 96,211 orders) | Piece 2 | 9 Dec |
+| Customers with 6+ delivered orders | 25 | Piece 2 | 9 Dec |
+| Maximum orders by one customer | 15 | Piece 2 | 9 Dec |
+| Largest cohort | Nov 2017, 7,061 new customers | Piece 4 | 9 Dec |
+| Smallest cohort | Jan 2017, 718 new customers | Piece 4 | 9 Dec |
+| Cohort sizes in 2018 | about 5,900 to 6,800 a month (Jan-Aug) | Piece 4 | 9 Dec |
+| Sum of all 20 cohorts | 93,104 (equals distinct customers) | Piece 4 | 9 Dec |
