@@ -8,12 +8,10 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
-## Current status (keep this block updated)
-
 - Current week: 2
-- Current step: Step 4b and 5a done
-- Next planned task: Step 5b.
-- Open gap: 
+- Current step: Step 5b done (cohort_retention view built and verified). CSV export to confirm.
+- Next planned task: Step 6a - RFM base table (recency, frequency, monetary per customer_unique_id)
+- Open gap: confirm data/processed/cohort_retention.csv has a header and 120 lines; tidy 04_cohort_retention.sql (wrong CREATE VIEW line removed) and push
 - Overall: on track
 ---
 
@@ -207,3 +205,21 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Repeat customers 2,789 of 93,104 = 3.00%; repeat orders 3,107 (3.2% of orders)
   - Cohorts: Jan 2017 718; Nov 2017 7,061 (largest); 2018 about 5,900 to 6,800 a month; total 93,104
 - Next session first task: Thu 10 Dec - Step 5b: month_index, retention %, export cohort_retention.csv
+
+
+### Thu 10 Dec 2026 - Day 11 - Step 5b: Cohort retention
+- Hours spent: 2
+- Done:
+  - month_index per order (96,211 rows, index 0-19)
+  - Retention grid months 0-6 with generate_series, true zeros and follow-up flags
+  - View cohort_retention created and verified (119 rows)
+  - Weighted average retention curve on 14 mature cohorts
+- In progress:
+  - cohort_retention.csv export (confirm header + 120 lines)
+- Blocked (and why):
+  - none (fixed: wrong CREATE VIEW body, and SQL typed into PowerShell)
+- Key numbers found:
+  - Avg retention (14 cohorts, base 55,267): M1 0.48%, M2 0.36%, M3 0.26%, M4 0.29%, M5 0.24%, M6 0.23%
+  - Best month-1 cell: Oct 2017 0.72%; lowest: Feb 2017 0.18%
+  - No zero cells in months 0-6 among observable cells
+- Next session first task: Fri 11 Dec - Step 6a: RFM base table

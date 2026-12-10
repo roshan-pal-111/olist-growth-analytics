@@ -38,3 +38,20 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Smallest cohort | Jan 2017, 718 new customers | Piece 4 | 9 Dec |
 | Cohort sizes in 2018 | about 5,900 to 6,800 a month (Jan-Aug) | Piece 4 | 9 Dec |
 | Sum of all 20 cohorts | 93,104 (equals distinct customers) | Piece 4 | 9 Dec |
+| Cohort retention grid (months 0-6) | 119 rows (20 cohorts, unobservable cells removed) | cohort_retention view | 10 Dec |
+| Mature cohorts (6+ months follow-up) | 14 (Jan 2017 - Feb 2018), base 55,267 customers | cohort_retention | 10 Dec |
+| Avg retention, month 1 | 0.48% (264 of 55,267) | Avg curve query | 10 Dec |
+| Avg retention, month 2 | 0.36% (200) | Avg curve query | 10 Dec |
+| Avg retention, month 3 | 0.26% (144) | Avg curve query | 10 Dec |
+| Avg retention, month 4 | 0.29% (159) | Avg curve query | 10 Dec |
+| Avg retention, month 5 | 0.24% (132) | Avg curve query | 10 Dec |
+| Avg retention, month 6 | 0.23% (128) | Avg curve query | 10 Dec |
+| Best single month-1 cell | 0.72% (Oct 2017 cohort) | cohort_retention | 10 Dec |
+| Lowest single month-1 cell | 0.18% (Feb 2017 cohort) | cohort_retention | 10 Dec |
+| Weakest month-6 cell among full cohorts | 0.11% (Nov 2017 cohort) | cohort_retention | 10 Dec |
+| Zero-customer cells in months 0-6 | 0 | cohort_retention | 10 Dec |
+
+
+
+
+Note: retention counts a customer in month N only if they ordered in (cohort month + N). Same-month repeats and returns after month 6 are not included, so these figures are not comparable with the 3.00% repeat rate. Do not add the monthly percentages together.

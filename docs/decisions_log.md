@@ -62,6 +62,10 @@ Update at the end of every session and re-upload (replace the old version).
 | 54 | 9 Dec | clean_orders, repeat rate | Repeat customers = 2+ distinct delivered orders | 2,789 of 93,104 customers | Repeat rate 3.00%; repeat orders 3,107 (3.2% of orders) | Follows kpi_definitions; both queries agree. Rate is in-window and depressed for recent customers |
 | 55 | 9 Dec | clean_orders, cohort month | Cohort month = MIN(order_month) per customer_unique_id | 93,104 customers, 20 cohorts | Use it for Step 5b. Cohort sizes: Jan 2017 718, Nov 2017 7,061, total 93,104 | Matches kpi_definitions. Early cohorts are small (noisy %); customers who bought before 2017 may be mislabelled as new (tiny effect, 2016 has 329 orders) |
 | 56 | 9 Dec | clean_orders, heavy buyers | Some customers have up to 15 delivered orders | about 10 customers with 6+ orders | Keep for now; inspect later | Could be business buyers; not yet checked |
+| 57 | 10 Dec | cohort_retention (view) | Retention grid needs every cohort x month 0-6, with unobservable cells removed | 119 rows | Build with CROSS JOIN generate_series, LEFT JOIN + COALESCE, keep only month_index <= followup_months | A missing row would look like 0%; a cohort too new to observe must stay empty |
+| 58 | 10 Dec | cohort_retention | Month 0 equals cohort size for all 20 cohorts; no zero-customer cell in months 0-6 | 119 | Accept; keep COALESCE as a safeguard | Matches decision 55 cohort sizes |
+| 59 | 10 Dec | cohort_retention | Average curve is weighted (SUM customers / SUM cohort_size) and uses only the 14 cohorts with 6+ months of follow-up. M1 0.48%, M2 0.36%, M3 0.26%, M4 0.29%, M5 0.24%, M6 0.23% | base 55,267 customers | Use has_6m_followup = true | Equal weight per customer; same cohorts in every month |
+| 60 | 10 Dec | cohort_retention | Same-month repeat orders do not count as retained (month N = cohort month + N) | n/a | Keep the KPI definition; explain the gap to the 3.00% repeat rate in the memo | Table and repeat rate answer different questions |
 ---
 
 ## Definitions that changed (log any change to kpi definitions here)
