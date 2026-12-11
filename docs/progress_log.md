@@ -9,11 +9,10 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 2
-- Current step: Step 5b done (cohort_retention view built and verified). CSV export to confirm.
-- Next planned task: Step 6a - RFM base table (recency, frequency, monetary per customer_unique_id)
-- Open gap: confirm data/processed/cohort_retention.csv has a header and 120 lines; tidy 04_cohort_retention.sql (wrong CREATE VIEW line removed) and push
+- Current step: Step 6a done (rfm_base view built and verified). Step 6b next.
+- Next planned task: Step 6b - define segments with CASE on rfm_base, revenue share per segment
+- Open gap: none. Push 05_rfm_segmentation.sql and update logs
 - Overall: on track
----
 
 ## Session entries (newest at the bottom)
 
@@ -223,3 +222,24 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Best month-1 cell: Oct 2017 0.72%; lowest: Feb 2017 0.18%
   - No zero cells in months 0-6 among observable cells
 - Next session first task: Fri 11 Dec - Step 6a: RFM base table
+
+
+### Fri 11 Dec 2026 - Day 12 - Step 6a: RFM base table
+- Hours spent: 2
+- Done:
+  - Raw RFM per customer_unique_id from clean_orders; checks passed (93,104 customers, monetary 13,181,027.13)
+  - R and M scored with NTILE(5) (tie-break by customer_unique_id); F in 3 rule-based buckets
+  - View rfm_base created and verified in 05_rfm_segmentation.sql
+  - R x F grid (15 cells): customers sum to 93,104, revenue share sums to 100%
+- In progress:
+  - Segment rules (Step 6b)
+- Blocked (and why):
+  - none
+- Key numbers found:
+  - Reference date 30 Aug 2018 (last delivered order 29 Aug 2018); recency range 1 to 602 days
+  - Avg spend per customer 141.57; min 0.85; max 13,440.00
+  - R and M buckets: 18,621 x4 + 18,620. M5 starts at 179.90; R5 = last 92 days
+  - F buckets: 90,315 / 2,562 / 227 (2,562 + 227 = 2,789 repeat customers)
+  - F1 customers carry about 94.5% of revenue (about 12.46M of 13.18M)
+  - About 98% of customers in every R band have F = 1
+- Next session first task: Sat 12 Dec - Step 6b: define segments (CASE), customers and revenue share per segment, export rfm_segments.csv

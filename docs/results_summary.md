@@ -50,6 +50,11 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Lowest single month-1 cell | 0.18% (Feb 2017 cohort) | cohort_retention | 10 Dec |
 | Weakest month-6 cell among full cohorts | 0.11% (Nov 2017 cohort) | cohort_retention | 10 Dec |
 | Zero-customer cells in months 0-6 | 0 | cohort_retention | 10 Dec |
+| RFM reference date | 30 Aug 2018 | rfm_base | 11 Dec |
+| Avg spend per customer | 141.57 (min 0.85, max 13,440.00) | rfm_base | 11 Dec |
+| F buckets (1 / 2 / 3+ orders) | 90,315 / 2,562 / 227 | rfm_base | 11 Dec |
+| M5 lower bound | 179.90 | rfm_base | 11 Dec |
+| Revenue share of one-order customers (F1) | about 94.5% | R x F grid | 11 Dec |
 
 
 
