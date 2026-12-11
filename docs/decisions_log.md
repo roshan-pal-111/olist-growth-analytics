@@ -79,6 +79,7 @@ Update at the end of every session and re-upload (replace the old version).
 | 71 | 12 Dec | rfm_segments | Spend, not recency, drives revenue | about 17,200 | Keep the High Value split | m5 column is about 52% of revenue and nearly flat across r1 to r5 |
 | 72 | 12 Dec | rfm_segments | r1 x m5 is Lost, r2 x m5 is At Risk - High Value | 3,538 | Keep; flag as a win-back candidate in the memo | Cutoff is my judgment, not a statistical rule |
 | 73 | 12 Dec | 05_rfm_segmentation.sql | DROP VIEW rfm_base failed (2BP01) because rfm_segments depends on it | 2 views | Drop rfm_segments first, then rfm_base; no CASCADE | Explicit order is re-runnable and nothing is dropped by surprise |
+| 74 | 12 Dec | data/processed | Commit the RFM export CSVs or keep them local | 2 files (93,104 and 7 rows) | Commit them | Small enough for Git; lets anyone open the Power BI file without re-running SQL |
 ---
 
 ## Definitions that changed (log any change to kpi definitions here)
