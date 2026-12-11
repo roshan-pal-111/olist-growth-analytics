@@ -9,9 +9,9 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 2
-- Current step: Step 6a done (rfm_base view built and verified). Step 6b next.
-- Next planned task: Step 6b - define segments with CASE on rfm_base, revenue share per segment
-- Open gap: none. Push 05_rfm_segmentation.sql and update logs
+- Current step: Step 6 done (rfm_base and rfm_segments views built, verified, exported, committed). Step 7 starts Monday 14 Dec.
+- Next planned task: Sun 13 Dec - buffer and review: update results_summary.md, push logs, start resume draft, memory check on cohort and RFM logic
+- Open gap: none
 - Overall: on track
 
 ## Session entries (newest at the bottom)
@@ -243,3 +243,22 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - F1 customers carry about 94.5% of revenue (about 12.46M of 13.18M)
   - About 98% of customers in every R band have F = 1
 - Next session first task: Sat 12 Dec - Step 6b: define segments (CASE), customers and revenue share per segment, export rfm_segments.csv
+
+
+### Sat 12 Dec 2026 - Day 13 - Step 6b: RFM segments
+- Hours spent: 3
+- Done:
+  - Designed 7 segments (ordered CASE on rfm_base); view rfm_segments created
+  - Checks passed: 93,104 customers, 0 null segments, revenue 13,181,027.13, Champions + Loyal = 2,789
+  - Segment summary run; rfm_segments.csv (93,105 lines) and rfm_segment_summary.csv (8 lines) exported
+  - Seaborn R x M heatmap (one-time buyers): count grid 90,315, revenue grid about 94.4%
+  - 05_rfm_segmentation.sql made re-runnable (drop children before parents); committed and pushed
+- In progress: none
+- Blocked (and why): none (fixed: DROP VIEW rfm_base failed because rfm_segments depends on it)
+- Key numbers found:
+  - New - High Value 29.26% of revenue, Lost 27.41%, At Risk - High Value 24.07%, New 9.10%, At Risk 4.66%, Loyal 3.05%, Champions 2.46%
+  - The two High Value one-time segments = 26.7% of customers, 53.3% of revenue
+  - Champions + Loyal = 2,789 customers, 5.51% of revenue
+  - m_score 5 column is about 52% of revenue; recency barely changes it
+  - r1 x m5 cell: 3,538 customers, 10.8% of revenue, labelled Lost
+- Next session first task: Sun 13 Dec - buffer and review, update results_summary.md, push logs, start resume draft

@@ -55,8 +55,24 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | F buckets (1 / 2 / 3+ orders) | 90,315 / 2,562 / 227 | rfm_base | 11 Dec |
 | M5 lower bound | 179.90 | rfm_base | 11 Dec |
 | Revenue share of one-order customers (F1) | about 94.5% | R x F grid | 11 Dec |
+| RFM segments (7) | New - High Value, New, At Risk - High Value, At Risk, Lost, Loyal, Champions | rfm_segments | 12 Dec |
+| Customers per segment | Lost 32,748; New 21,605; New - High Value 14,441; At Risk 11,093; At Risk - High Value 10,428; Loyal 1,594; Champions 1,195 | Segment summary | 12 Dec |
+| Revenue share: New - High Value | 29.26% (3,856,546.44; avg spend 267.06) | Segment summary | 12 Dec |
+| Revenue share: Lost | 27.41% (3,612,590.69; avg spend 110.31) | Segment summary | 12 Dec |
+| Revenue share: At Risk - High Value | 24.07% (3,172,531.57; avg spend 304.23) | Segment summary | 12 Dec |
+| Revenue share: New | 9.10% (1,199,382.97) | Segment summary | 12 Dec |
+| Revenue share: At Risk | 4.66% (614,620.42) | Segment summary | 12 Dec |
+| Revenue share: Loyal | 3.05% (401,478.30; avg recency 319 days) | Segment summary | 12 Dec |
+| Revenue share: Champions | 2.46% (323,876.74) | Segment summary | 12 Dec |
+| High Value one-time segments (New + At Risk) | 26.7% of customers, 53.3% of revenue | Segment summary | 12 Dec |
+| Champions + Loyal | 2,789 customers (3.0%), 5.51% of revenue | Segment summary | 12 Dec |
+| One-time customers in M5 | 17,206 (18.5% of customers), about 52% of revenue | R x M heatmap | 12 Dec |
+| r1 x m5 cell (labelled Lost) | 3,538 customers, 10.8% of revenue | R x M heatmap | 12 Dec |
+| RFM exports | rfm_segments.csv 93,105 lines; rfm_segment_summary.csv 8 lines | data/processed | 12 Dec |
+
 
 
 
 
 Note: retention counts a customer in month N only if they ordered in (cohort month + N). Same-month repeats and returns after month 6 are not included, so these figures are not comparable with the 3.00% repeat rate. Do not add the monthly percentages together.
+Note: RFM revenue shares are historical spend, not predicted value. The heatmap grid sums to about 94.4% because of rounding; the exact F1 share is about 94.5%.

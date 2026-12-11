@@ -72,6 +72,13 @@ Update at the end of every session and re-upload (replace the old version).
 | 64 | 11 Dec | rfm_base | Score distribution check | 93,104 customers | Accept. R and M: 18,621 x4 + 18,620. F: 90,315 / 2,562 / 227 | Matches repeat customers (2,562 + 227 = 2,789) and the 3+ order count (227) |
 | 65 | 11 Dec | rfm_base | M5 threshold is low: M5 starts at 179.90 (about 1.3 x average spend 141.57) | 18,620 customers in M5 | Keep NTILE(5); describe M5 as "above about 180", not "big spender" | Extreme buyers (max 13,440) sit inside M5; do not call M5 customers big spenders in the memo |
 | 66 | 11 Dec | rfm_base | R x F grid: about 98% of customers in every R band have F = 1; guide's Champions rule (R 4-5, F 2+) would cover about 1,195 customers (about 1.3%) | 90,315 F1 customers (about 94.5% of revenue) | Build segments mostly from R and M for F1 customers; keep F2+ as the loyal core | Guide rules are a starting point; this data has almost no repeat buyers |
+| 67 | 12 Dec | rfm_segments | 5 segments (guide) or 7 | 93,104 | 7 segments: New and At Risk each split into High Value (m_score >= 4, or r2 with m5 for At Risk) and normal | The two High Value one-time segments hold 26.7% of customers but 53.3% of revenue; 5 segments would hide that |
+| 68 | 12 Dec | rfm_segments | One segment per customer | 93,104 | Ordered CASE; first match wins | Checks: counts sum to 93,104, 0 nulls, revenue 13,181,027.13, Champions + Loyal = 2,789 |
+| 69 | 12 Dec | rfm_segments | Revenue by segment | 93,104 | Accept: New - High Value 29.26%, Lost 27.41%, At Risk - High Value 24.07%, New 9.10%, At Risk 4.66%, Loyal 3.05%, Champions 2.46% | Revenue sits in one-time buyers, not repeat buyers |
+| 70 | 12 Dec | rfm_segments | R x M heatmap check | 90,315 | Accept; cells reconcile with the summary | Count grid sums to 90,315; revenue grid about 94.4% |
+| 71 | 12 Dec | rfm_segments | Spend, not recency, drives revenue | about 17,200 | Keep the High Value split | m5 column is about 52% of revenue and nearly flat across r1 to r5 |
+| 72 | 12 Dec | rfm_segments | r1 x m5 is Lost, r2 x m5 is At Risk - High Value | 3,538 | Keep; flag as a win-back candidate in the memo | Cutoff is my judgment, not a statistical rule |
+| 73 | 12 Dec | 05_rfm_segmentation.sql | DROP VIEW rfm_base failed (2BP01) because rfm_segments depends on it | 2 views | Drop rfm_segments first, then rfm_base; no CASCADE | Explicit order is re-runnable and nothing is dropped by surprise |
 ---
 
 ## Definitions that changed (log any change to kpi definitions here)
