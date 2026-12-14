@@ -8,10 +8,10 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
-- Current week: 2 (checkpoint passed)
-- Current step: Step 6 done. Week 2 checkpoint complete: cohort and RFM logic explained from memory in mock interview.
-- Next planned task: Mon 14 Dec - Step 7a: delivery days, estimated days, delay days, delay buckets, average review score per bucket
-- Open gap: none
+- Current week: 3
+- Current step: Step 7a done (delivery timing, delay buckets, review by bucket, view order_delivery). Step 7b is next.
+- Next planned task: Tue 15 Dec - Step 7b: repeat purchase rate by delay bucket (first order per customer), then late % and average delay by state, worst 3 states and their revenue share
+- Open gap: m_score 4 lower-bound check (decision 76 lists 109.90, confirm it matches the query); resume bullet 4 not reviewed
 - Overall: on track
 
 ## Session entries (newest at the bottom)
@@ -264,7 +264,7 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 - Next session first task: Sun 13 Dec - buffer and review, update results_summary.md, push logs, start resume draft
 
 ### Sun 13 Dec 2026 - Day 14 - Week 2 checkpoint: mock interviews, log check, resume draft v1
-- Hours spent: [your actual hours]
+- Hours spent: 3
 - Done:
   - Cohort mock interview (4 questions): customer_unique_id reason, cohort = month of first delivered order, retained in month N = cohort month + N, why retention is low, follow-up caveat, repeat rate vs month-1 gap
   - RFM mock interview (4 questions): R/F/M calculations, reference date +1 day, NTILE for R and M vs rule-based F, 7 segments with ordered CASE, target segment and measurement
@@ -277,3 +277,26 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 - Blocked (and why): none
 - Key numbers found: none new
 - Next session first task: Mon 14 Dec - Step 7a: delivery days, estimated days, delay days, delay buckets, average review score per bucket (06_delivery_analysis.sql)
+
+### Mon 14 Dec 2026 - Day 15 - Step 7a: Delivery timing, delay buckets, review by bucket
+- Hours spent: 2
+- Done:
+  - Delivery days, estimated days and delay days per order (date subtraction with ::date)
+  - Sanity check on the full population (96,203 orders, 0 negative delivery days)
+  - Four delay buckets with counts and percentages
+  - Average review score and % 1-2 star per bucket
+  - View order_delivery created and verified (96,203 rows = 96,203 distinct orders)
+  - 06_delivery_analysis.sql saved and run end to end in pgAdmin
+- In progress:
+  - Verify query under the view not re-run from the saved file (optional 10-second check)
+  - m_score 4 lower-bound query from Sunday still open
+  - Bullet 4 of the resume (dashboard and memo) not reviewed yet
+- Blocked (and why): none
+- Key numbers found:
+  - Avg delivery 12.5 days vs avg estimate 24.3 days
+  - Late orders 6,531 = 6.79% of 96,203
+  - Buckets: 89,672 / 1,869 / 1,802 / 2,860 (93.21 / 1.94 / 1.87 / 2.97%)
+  - Avg review: 4.29 / 3.29 / 2.10 / 1.70
+  - 1-2 star share: 9.25 / 32.14 / 67.62 / 79.27%
+  - 8+ days late = 43.8% of late orders
+- Next session first task: Tue 15 Dec - Step 7b: repeat purchase rate by delay bucket (first order per customer), then late % and average delay by state

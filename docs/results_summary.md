@@ -69,6 +69,18 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | One-time customers in M5 | 17,206 (18.5% of customers), about 52% of revenue | R x M heatmap | 12 Dec |
 | r1 x m5 cell (labelled Lost) | 3,538 customers, 10.8% of revenue | R x M heatmap | 12 Dec |
 | RFM exports | rfm_segments.csv 93,105 lines; rfm_segment_summary.csv 8 lines | data/processed | 12 Dec |
+| Delivered orders with a delivery date (order_delivery) | 96,203 (96,211 minus 8) | order_delivery | 14 Dec |
+| Avg delivery days vs avg estimated days | 12.5 vs 24.3 | Piece 2 | 14 Dec |
+| Delivery days range | 0 to 210 | Piece 2 | 14 Dec |
+| Delay days range (negative = early) | -147 to +188 | Piece 2 | 14 Dec |
+| Negative delivery days | 0 | Piece 2 | 14 Dec |
+| Late orders (delay > 0) | 6,531 (6.79%) | Piece 2 | 14 Dec |
+| Orders by delay bucket (on time / 1-3 / 4-7 / 8+) | 89,672 / 1,869 / 1,802 / 2,860 | Piece 3 | 14 Dec |
+| Share of orders by delay bucket | 93.21% / 1.94% / 1.87% / 2.97% | Piece 3 | 14 Dec |
+| Share of late orders that are 8+ days late | 43.8% (2,860 of 6,531) | Piece 3 | 14 Dec |
+| Avg review score by delay bucket | 4.29 / 3.29 / 2.10 / 1.70 | Piece 4 | 14 Dec |
+| Share of 1-2 star reviews by delay bucket | 9.25% / 32.14% / 67.62% / 79.27% | Piece 4 | 14 Dec |
+| Reviewed orders in order_delivery | 95,560 (643 without a review) | Piece 4 | 14 Dec |
 
 
 
@@ -76,3 +88,4 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 
 Note: retention counts a customer in month N only if they ordered in (cohort month + N). Same-month repeats and returns after month 6 are not included, so these figures are not comparable with the 3.00% repeat rate. Do not add the monthly percentages together.
 Note: RFM revenue shares are historical spend, not predicted value. The heatmap grid sums to about 94.4% because of rounding; the exact F1 share is about 94.5%.
+Note: review gaps by delay bucket are associations, not proof of cause. Seller, product and region are not controlled for.
