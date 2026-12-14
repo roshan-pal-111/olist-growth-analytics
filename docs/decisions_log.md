@@ -80,6 +80,10 @@ Update at the end of every session and re-upload (replace the old version).
 | 72 | 12 Dec | rfm_segments | r1 x m5 is Lost, r2 x m5 is At Risk - High Value | 3,538 | Keep; flag as a win-back candidate in the memo | Cutoff is my judgment, not a statistical rule |
 | 73 | 12 Dec | 05_rfm_segmentation.sql | DROP VIEW rfm_base failed (2BP01) because rfm_segments depends on it | 2 views | Drop rfm_segments first, then rfm_base; no CASCADE | Explicit order is re-runnable and nothing is dropped by surprise |
 | 74 | 12 Dec | data/processed | Commit the RFM export CSVs or keep them local | 2 files (93,104 and 7 rows) | Commit them | Small enough for Git; lets anyone open the Power BI file without re-running SQL |
+| 75 | 13 Dec | kpi_definitions | RFM reference date said "latest order date in the data", but decision 61 uses delivered orders in the window | 1 definition | Changed to: latest delivered order date in the window + 1 day (30 Aug 2018), from clean_orders | One population for every KPI; wording now matches the SQL |
+| 76 | 13 Dec | rfm_base, resume | m_score ranges checked: M1 0.85-39.90, M2 39.90-69.90, M3 69.90-109.90, M4 109.90-179.90, M5 179.90-13,440.00 (18,621 per group, 18,620 in M5) | 24,869 High Value customers | "High Value" = m_score 4-5 = spend of about 110 or more. Write "top two spend quintiles (about 110+)", not "above average" | M4 straddles the average spend of 141.57; boundaries are shared price points, so the cutoff is approximate |
+| 77 | 13 Dec | resume | Orders and customers are different counts (96,211 vs 93,104); the repeat rate counts 2 or more orders, not exactly 2 | n/a | Say "96,000+ orders", "93,000+ customers", "2 or more orders" | Prevents the most likely interview challenge |
+| 78 | 13 Dec | resume, delivery | Late delivery vs reviews cannot be proven causal with this data | n/a | Write "associated with", report the gap in percentage points, lead with effect size, not the p-value | Seller, product type and region are not controlled for |
 ---
 
 ## Definitions that changed (log any change to kpi definitions here)

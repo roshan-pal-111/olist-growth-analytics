@@ -262,3 +262,18 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - m_score 5 column is about 52% of revenue; recency barely changes it
   - r1 x m5 cell: 3,538 customers, 10.8% of revenue, labelled Lost
 - Next session first task: Sun 13 Dec - buffer and review, update results_summary.md, push logs, start resume draft
+
+### Sun 13 Dec 2026 - Day 14 - Week 2 checkpoint: mock interviews, log check, resume draft v1
+- Hours spent: [your actual hours]
+- Done:
+  - Cohort mock interview (4 questions): customer_unique_id reason, cohort = month of first delivered order, retained in month N = cohort month + N, why retention is low, follow-up caveat, repeat rate vs month-1 gap
+  - RFM mock interview (4 questions): R/F/M calculations, reference date +1 day, NTILE for R and M vs rule-based F, 7 segments with ordered CASE, target segment and measurement
+  - Logs check: kpi_definitions matches the SQL CASE; RFM reference date row fixed and logged
+  - Resume draft v1: bullets 1 and 2 reviewed and explained; bullet 3 set up with placeholders
+- In progress:
+  - Weak spots to re-practise out loud: month N = cohort month + N; r_score 3 is At Risk, not Lost; the reference date +1 day
+  - Bullet 4 (dashboard and memo) not reviewed yet
+  - m_score 4 lower bound not checked yet (query given)
+- Blocked (and why): none
+- Key numbers found: none new
+- Next session first task: Mon 14 Dec - Step 7a: delivery days, estimated days, delay days, delay buckets, average review score per bucket (06_delivery_analysis.sql)
