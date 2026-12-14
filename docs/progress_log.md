@@ -8,9 +8,9 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
-- Current week: 2
-- Current step: Step 6 done (rfm_base and rfm_segments views built, verified, exported, committed). Step 7 starts Monday 14 Dec.
-- Next planned task: Sun 13 Dec - buffer and review: update results_summary.md, push logs, start resume draft, memory check on cohort and RFM logic
+- Current week: 2 (checkpoint passed)
+- Current step: Step 6 done. Week 2 checkpoint complete: cohort and RFM logic explained from memory in mock interview.
+- Next planned task: Mon 14 Dec - Step 7a: delivery days, estimated days, delay days, delay buckets, average review score per bucket
 - Open gap: none
 - Overall: on track
 
