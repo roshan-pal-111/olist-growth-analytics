@@ -18,7 +18,7 @@ If a definition changes, edit this file, log the change in decisions_log.md, and
 | Cohort month | Month of the customer's FIRST delivered order |
 | Retained in month N | Customer placed at least one delivered order in (cohort month + N months). Retention % = retained customers in month N / cohort size. Flag cohorts that have not had N months of follow-up. |
 | Review score per order | If an order has several reviews, keep the most recent by review_creation_date. (Confirm and log your rule.) |
-| RFM reference date | Latest order date in the data + 1 day |
+| RFM reference date | Latest delivered order date in the analysis window + 1 day (30 Aug 2018), taken from clean_orders |
 | Recency / Frequency / Monetary | Days since last delivered order / count of distinct delivered orders / SUM(price) |
 | RFM scoring | R and M: NTILE(5) with 5 = best (lowest recency days, highest spend). F: rule-based buckets (1 order, 2 orders, 3 or more), because almost everyone ordered once and NTILE breaks down. |
 | Delivery days | order_delivered_customer_date minus order_purchase_timestamp, in days |

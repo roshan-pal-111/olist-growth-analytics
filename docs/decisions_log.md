@@ -87,3 +87,4 @@ Update at the end of every session and re-upload (replace the old version).
 | Date | Metric | Old definition | New definition | Why |
 |------|--------|----------------|----------------|-----|
 | 4 Dec | Analysis window | Expected Jan 2017 to Aug 2018, [TBD] | Jan 2017 to Aug 2018 confirmed | Monthly counts: 2016 sparse (329 orders, Nov missing), Sep-Oct 2018 only 20 orders and none delivered |
+| 13 Dec | RFM reference date | Latest order date in the data + 1 day | Latest delivered order date in the window + 1 day (30 Aug 2018), from clean_orders | Same population as every other KPI; matches decision 61 |
