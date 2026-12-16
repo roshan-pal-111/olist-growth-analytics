@@ -8,12 +8,10 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
-## Current status (keep this block updated)
-
 - Current week: 3
-- Current step: Step 7 done (delivery timing, buckets, review by bucket, repeat rate by bucket, state late %). Step 8 (statistics) is next.
-- Next planned task: Wed 16 Dec - Step 8: Welch's t-test (late vs on-time review scores) in python/stats_tests.ipynb, with mean difference, 95% CI and Cohen's d. Optional: Mann-Whitney check and a two-proportion test on the repeat-rate gap.
-- Open gap: m_score 4 lower-bound check (decision 76 lists 109.90, confirm it matches the query); resume bullet 4 not reviewed; export Power BI CSVs for Step 7 (repeat rate by bucket, state table, review by bucket)
+- Current step: Step 8 done (Welch's t-test, Mann-Whitney, two-proportion test). Step 9 (Power BI) is next.
+- Next planned task: Thu 17 Dec - Step 9a: Power BI basics (Get Data from CSV, Model view, relationships, 2 test visuals). First export the Step 7 result tables to data/processed/.
+- Open gaps: m_score 4 lower-bound check (decision 76 lists 109.90, confirm against the query); resume bullet 4 not reviewed; Power BI CSV exports for Step 7 (review by bucket, repeat rate by bucket, state table)
 - Overall: on track
 
 ## Session entries (newest at the bottom)
@@ -326,3 +324,25 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - RJ: 12.14% late, 22.89% of all late orders, 13.29% of revenue (priority target for the memo)
   - SP: 4.50% late but 27.82% of all late orders
 - Next session first task: Wed 16 Dec - Step 8: Welch's t-test in Python on late vs on-time review scores, effect size and 95% confidence interval
+
+### Wed 16 Dec 2026 - Day 17 - Step 8: Statistical check
+- Hours spent: 3
+- Done:
+  - Loaded order_delivery into pandas; counts matched SQL (96,203 / 96,203 / 6,531 / 95,560)
+  - Group summaries, Welch's t-test, manual 95% CI, Cohen's d (manual t matched scipy)
+  - Mann-Whitney U with common-language effect size and medians
+  - Two-proportion z-test, CI and Cohen's h on the repeat-rate gap
+  - Markdown conclusion cell written
+  - Decisions 87-94 logged
+- In progress:
+  - m_score 4 lower-bound check
+  - Resume bullet 4 (dashboard and memo) not reviewed
+  - Power BI CSV exports for Step 7 not done
+- Blocked (and why): none
+- Key numbers found:
+  - Late 6,378 orders, mean 2.271, SD 1.572; on time 89,182, mean 4.291, SD 1.148
+  - Mean difference -2.020, 95% CI [-2.059, -1.981], t = -100.75, df 6,873, p < 0.001, d = -1.710
+  - Mann-Whitney U = 102,960,469, p < 0.001; P(late scores higher) = 0.181; medians 1 vs 5
+  - Repeat rate 2.52% vs 3.03%, gap -0.51 points, CI [-0.91, -0.11], z = -2.31, p = 0.0209, h = -0.031
+  - Estimate: about 32 extra repeat customers if the whole gap were caused by lateness (range about 7 to 58)
+- Next session first task: Thu 17 Dec - Step 9a: export Step 7 tables to data/processed/, then Power BI basics

@@ -1,4 +1,3 @@
-
 # Results Summary - Olist E-commerce Growth Analytics
 
 Key numbers found so far. Update at the end of each week.
@@ -98,12 +97,27 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | BA | 3,253 orders, 12.17% late, 6.06% of all late orders, 3.74% of revenue | Piece 5 | 15 Dec |
 | States with too few orders to trust their rates | RR 40, AP 67, AC 80, AM 145 | Piece 4 | 15 Dec |
 | Estimate: extra repeat customers if all late first orders were on time | about 32 (6,352 x 0.51 points). ESTIMATE, ceiling only, assumes the whole gap is caused by lateness | Piece 3, my arithmetic | 15 Dec |
-
-
-
-
+| Review test population | 95,560 reviewed orders (6,378 late, 89,182 on time or early) | stats_tests.ipynb | 16 Dec |
+| Unreviewed share, late vs on time | 153 of 6,531 (2.3%) vs 490 of 89,672 (0.5%) | my arithmetic | 16 Dec |
+| Mean review score, late vs on time | 2.271 vs 4.291 | Cell 2 | 16 Dec |
+| Std dev of review score, late vs on time | 1.572 vs 1.148 | Cell 2 | 16 Dec |
+| 1-2 star share, late vs on time | 62.40% vs 9.25% | Cell 2 | 16 Dec |
+| Score distribution, late (1 to 5 stars) | 3,430 / 550 / 694 / 648 / 1,056 | Cell 2 crosstab | 16 Dec |
+| Score distribution, on time (1 to 5 stars) | 5,885 / 2,363 / 7,201 / 18,195 / 55,538 | Cell 2 crosstab | 16 Dec |
+| Mean difference (late - on time) | -2.020 stars, 95% CI [-2.059, -1.981] | Cell 3 | 16 Dec |
+| Welch's t-test | t = -100.75, df = 6,873, p < 0.001 | Cell 3 | 16 Dec |
+| Cohen's d (weighted pooled SD 1.181) | -1.710 | Cell 3 | 16 Dec |
+| Mann-Whitney U | 102,960,469, p < 0.001 | Cell 4 | 16 Dec |
+| P(random late order scores higher than random on-time order) | 0.181 | Cell 4 | 16 Dec |
+| Median review score, late vs on time | 1 vs 5 | Cell 4 | 16 Dec |
+| Repeat rate, late vs on-time first order | 2.52% (160 of 6,352) vs 3.03% (2,629 of 86,744) | Cell 5 | 16 Dec |
+| Repeat-rate gap (tested) | -0.51 points, 95% CI [-0.91, -0.11] | Cell 5 | 16 Dec |
+| Two-proportion z-test | z = -2.31, p = 0.0209 | Cell 5 | 16 Dec |
+| Cohen's h (repeat rate) | -0.031 | Cell 5 | 16 Dec |
+| Estimate: extra repeat customers with CI range | about 32, range about 7 to 58. ESTIMATE; assumes the whole gap is caused by lateness | my arithmetic from Cell 5 | 16 Dec |
 
 Note: repeat rate by delay bucket counts a customer as repeat only if a later delivered order exists inside Jan 2017 - Aug 2018. Customers whose first order was late in the window had less time to return, so the gap may be slightly exaggerated. Late buckets have only 42 to 74 repeat customers. State shares use 96,203 orders (not 96,211), so they differ slightly from KPI 3. Late % by state is by customer state, not seller state. All of this is association, not cause.
 Note: retention counts a customer in month N only if they ordered in (cohort month + N). Same-month repeats and returns after month 6 are not included, so these figures are not comparable with the 3.00% repeat rate. Do not add the monthly percentages together.
 Note: RFM revenue shares are historical spend, not predicted value. The heatmap grid sums to about 94.4% because of rounding; the exact F1 share is about 94.5%.
 Note: review gaps by delay bucket are associations, not proof of cause. Seller, product and region are not controlled for.
+Note: Step 8 results are associations, not proof of cause. Seller, product and region are not controlled for. Review tests drop 643 unreviewed orders, and the unreviewed share is higher among late orders (2.3% vs 0.5%). The repeat-rate gap has a small effect size (h = -0.031) and may be slightly exaggerated by shorter follow-up time for late first orders.

@@ -10,4 +10,4 @@ Built cohort retention and RFM segmentation models; found only 3.00% of customer
 
 Bullet 3 (delivery, placeholders):
 
-Quantified the effect of late delivery: late orders scored [X] points lower in reviews (Welch's t-test, effect size [d]) and showed a [Y] point lower repeat rate.
+Quantified the link between late delivery and customer satisfaction: late orders scored 2.0 stars lower in reviews (4.29 vs 2.27; Welch's t-test, Cohen's d = -1.71, confirmed by Mann-Whitney) and first-time late customers repeated 0.5 points less often (2.5% vs 3.0%).
