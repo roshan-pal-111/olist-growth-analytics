@@ -134,3 +134,81 @@ FROM bucketed
 GROUP BY delay_bucket
 ORDER BY MIN(delay_days);
 
+
+-- Piece 6: repeat purchase rate by the delay bucket of the customer's FIRST order
+WITH numbered AS (
+    SELECT od.customer_unique_id,
+           od.order_id,
+           od.delay_bucket,
+           od.bucket_order,
+           ROW_NUMBER() OVER (PARTITION BY od.customer_unique_id
+                              ORDER BY co.order_purchase_timestamp,
+                                       od.order_id)               AS order_seq,
+           COUNT(*)     OVER (PARTITION BY od.customer_unique_id) AS total_orders
+    FROM order_delivery od
+    JOIN clean_orders co ON co.order_id = od.order_id
+),
+first_orders AS (
+    SELECT customer_unique_id,
+           delay_bucket,
+           bucket_order,
+           total_orders
+    FROM numbered
+    WHERE order_seq = 1
+)
+SELECT delay_bucket,
+       COUNT(*)                                        AS customers,
+       COUNT(*) FILTER (WHERE total_orders >= 2)       AS repeat_customers,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE total_orders >= 2)
+             / COUNT(*), 2)                            AS repeat_rate_pct
+FROM first_orders
+GROUP BY delay_bucket, bucket_order
+ORDER BY bucket_order;
+
+-- Piece 7: late % and average delay by customer state
+-- Source: order_delivery (one row per delivered order with a delivery date)
+WITH state_stats AS (
+    SELECT customer_state,
+           COUNT(*)                                        AS orders,
+           COUNT(*) FILTER (WHERE is_late)                 AS late_orders,
+           ROUND(100.0 * COUNT(*) FILTER (WHERE is_late)
+                 / COUNT(*), 2)                            AS late_pct,
+           ROUND(AVG(delay_days), 2)                       AS avg_delay_days,
+           ROUND(AVG(delay_days) FILTER (WHERE is_late), 2) AS avg_days_late_if_late,
+           ROUND(SUM(items_revenue), 2)                    AS revenue,
+           ROUND(100.0 * SUM(items_revenue)
+                 / SUM(SUM(items_revenue)) OVER (), 2)     AS revenue_share_pct
+    FROM order_delivery
+    GROUP BY customer_state
+)
+SELECT customer_state, orders, late_orders, late_pct,
+       avg_delay_days, avg_days_late_if_late,
+       revenue, revenue_share_pct,
+       RANK() OVER (ORDER BY late_pct DESC) AS late_rank
+FROM state_stats
+ORDER BY late_pct DESC;
+
+
+-- Piece 8: states ranked by late %, with share of all late orders (min 30 orders, decision 44)
+WITH state_stats AS (
+    SELECT customer_state,
+           COUNT(*)                                         AS orders,
+           COUNT(*) FILTER (WHERE is_late)                  AS late_orders,
+           ROUND(100.0 * COUNT(*) FILTER (WHERE is_late)
+                 / COUNT(*), 2)                             AS late_pct,
+           SUM(items_revenue)                               AS revenue
+    FROM order_delivery
+    GROUP BY customer_state
+)
+SELECT customer_state,
+       orders,
+       late_orders,
+       late_pct,
+       ROUND(100.0 * late_orders
+             / SUM(late_orders) OVER (), 2)                 AS pct_of_all_late_orders,
+       ROUND(100.0 * revenue
+             / SUM(revenue) OVER (), 2)                     AS revenue_share_pct,
+       RANK() OVER (ORDER BY late_pct DESC)                 AS late_rank
+FROM state_stats
+WHERE orders >= 30                    -- minimum-order rule
+ORDER BY late_rank;

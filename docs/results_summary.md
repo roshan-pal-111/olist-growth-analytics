@@ -81,11 +81,29 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Avg review score by delay bucket | 4.29 / 3.29 / 2.10 / 1.70 | Piece 4 | 14 Dec |
 | Share of 1-2 star reviews by delay bucket | 9.25% / 32.14% / 67.62% / 79.27% | Piece 4 | 14 Dec |
 | Reviewed orders in order_delivery | 95,560 (643 without a review) | Piece 4 | 14 Dec |
+| Customers with a first delivered order and a delivery date | 93,096 (93,104 minus 8) | Step 7b Piece 2 | 15 Dec |
+| Repeat customers in that group | 2,789 (matches Step 5) | Step 7b Piece 2 | 15 Dec |
+| Customers by first-order bucket (on time / 1-3 / 4-7 / 8+) | 86,744 / 1,820 / 1,749 / 2,783 | Step 7b Piece 3 | 15 Dec |
+| Repeat customers by first-order bucket | 2,629 / 44 / 42 / 74 | Step 7b Piece 3 | 15 Dec |
+| Repeat rate by first-order bucket | 3.03% / 2.42% / 2.40% / 2.66% | Step 7b Piece 3 | 15 Dec |
+| Repeat rate, all late first orders combined | 2.52% (160 of 6,352) | Piece 3, my arithmetic | 15 Dec |
+| Repeat-rate gap, on time vs late | about 0.5 percentage points (3.03% vs 2.52%) | Piece 3, my arithmetic | 15 Dec |
+| Late % by state, range | 2.76% (AM) to 21.46% (AL) | Step 7b Piece 4 | 15 Dec |
+| Worst 3 states by late % | AL 21.46% (396 orders), MA 17.53% (713), SE 15.36% (332) | Step 7b Piece 5 | 15 Dec |
+| Worst 3 states, share of all late orders | 4.0% (261 late orders) | Piece 5 | 15 Dec |
+| Worst 3 states, share of revenue | 1.9% (0.60 + 0.88 + 0.43) | Piece 5 | 15 Dec |
+| RJ | 12,310 orders, 12.14% late, 22.89% of all late orders, 13.29% of revenue | Piece 5 | 15 Dec |
+| SP | 40,399 orders, 4.50% late, 27.82% of all late orders, 38.35% of revenue | Piece 5 | 15 Dec |
+| MG | 11,319 orders, 4.59% late, 7.95% of all late orders, 11.75% of revenue | Piece 5 | 15 Dec |
+| BA | 3,253 orders, 12.17% late, 6.06% of all late orders, 3.74% of revenue | Piece 5 | 15 Dec |
+| States with too few orders to trust their rates | RR 40, AP 67, AC 80, AM 145 | Piece 4 | 15 Dec |
+| Estimate: extra repeat customers if all late first orders were on time | about 32 (6,352 x 0.51 points). ESTIMATE, ceiling only, assumes the whole gap is caused by lateness | Piece 3, my arithmetic | 15 Dec |
 
 
 
 
 
+Note: repeat rate by delay bucket counts a customer as repeat only if a later delivered order exists inside Jan 2017 - Aug 2018. Customers whose first order was late in the window had less time to return, so the gap may be slightly exaggerated. Late buckets have only 42 to 74 repeat customers. State shares use 96,203 orders (not 96,211), so they differ slightly from KPI 3. Late % by state is by customer state, not seller state. All of this is association, not cause.
 Note: retention counts a customer in month N only if they ordered in (cohort month + N). Same-month repeats and returns after month 6 are not included, so these figures are not comparable with the 3.00% repeat rate. Do not add the monthly percentages together.
 Note: RFM revenue shares are historical spend, not predicted value. The heatmap grid sums to about 94.4% because of rounding; the exact F1 share is about 94.5%.
 Note: review gaps by delay bucket are associations, not proof of cause. Seller, product and region are not controlled for.

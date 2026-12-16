@@ -8,10 +8,12 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
+## Current status (keep this block updated)
+
 - Current week: 3
-- Current step: Step 7a done (delivery timing, delay buckets, review by bucket, view order_delivery). Step 7b is next.
-- Next planned task: Tue 15 Dec - Step 7b: repeat purchase rate by delay bucket (first order per customer), then late % and average delay by state, worst 3 states and their revenue share
-- Open gap: m_score 4 lower-bound check (decision 76 lists 109.90, confirm it matches the query); resume bullet 4 not reviewed
+- Current step: Step 7 done (delivery timing, buckets, review by bucket, repeat rate by bucket, state late %). Step 8 (statistics) is next.
+- Next planned task: Wed 16 Dec - Step 8: Welch's t-test (late vs on-time review scores) in python/stats_tests.ipynb, with mean difference, 95% CI and Cohen's d. Optional: Mann-Whitney check and a two-proportion test on the repeat-rate gap.
+- Open gap: m_score 4 lower-bound check (decision 76 lists 109.90, confirm it matches the query); resume bullet 4 not reviewed; export Power BI CSVs for Step 7 (repeat rate by bucket, state table, review by bucket)
 - Overall: on track
 
 ## Session entries (newest at the bottom)
@@ -300,3 +302,27 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - 1-2 star share: 9.25 / 32.14 / 67.62 / 79.27%
   - 8+ days late = 43.8% of late orders
 - Next session first task: Tue 15 Dec - Step 7b: repeat purchase rate by delay bucket (first order per customer), then late % and average delay by state
+
+
+### Tue 15 Dec 2026 - Day 16 - Step 7b: Repeat rate by delay bucket, state delivery
+- Hours spent: 1
+- Done:
+  - Checked the 8 orders with no delivery date: each is the customer's only delivered order
+  - First delivered order per customer with its delay bucket (93,096 customers, 2,789 repeat)
+  - Repeat rate by first-order delay bucket
+  - Late % and average delay by state (27 states)
+  - States ranked by late %, with share of all late orders and revenue share
+  - Pieces 6 to 8 added to 06_delivery_analysis.sql
+  - Decisions 83-86 logged
+- In progress:
+  - m_score 4 lower-bound query still open
+  - Resume bullet 4 (dashboard and memo) not reviewed
+  - Power BI CSV exports for Step 7 not done yet
+- Blocked (and why): none
+- Key numbers found:
+  - Repeat rate by first-order bucket: 3.03 / 2.42 / 2.40 / 2.66%; all late combined 2.52% (160 of 6,352), about 0.5 points below on time
+  - Delivery hurts reviews a lot (4.29 to 1.70) but repeat rate only a little (about 3.0% to 2.5%)
+  - Worst 3 states by late %: AL 21.46%, MA 17.53%, SE 15.36% (4.0% of late orders, 1.9% of revenue)
+  - RJ: 12.14% late, 22.89% of all late orders, 13.29% of revenue (priority target for the memo)
+  - SP: 4.50% late but 27.82% of all late orders
+- Next session first task: Wed 16 Dec - Step 8: Welch's t-test in Python on late vs on-time review scores, effect size and 95% confidence interval
