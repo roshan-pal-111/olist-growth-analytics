@@ -9,9 +9,9 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 3
-- Current step: Step 8 done (Welch's t-test, Mann-Whitney, two-proportion test). Step 9 (Power BI) is next.
-- Next planned task: Thu 17 Dec - Step 9a: Power BI basics (Get Data from CSV, Model view, relationships, 2 test visuals). First export the Step 7 result tables to data/processed/.
-- Open gaps: m_score 4 lower-bound check (decision 76 lists 109.90, confirm against the query); resume bullet 4 not reviewed; Power BI CSV exports for Step 7 (review by bucket, repeat rate by bucket, state table)
+- Current step: Step 9a in progress. 4 export CSVs checked, fact_orders loaded in Power BI, 3 KPI cards and monthly revenue line chart reconciled to SQL.
+- Next planned task: Fri 18 Dec - Step 9b: save .pbix, load the other CSVs, check Model view, build Page 1 (Executive Summary).
+- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check; resume bullet 4 not reviewed; fact_items and seller_summary exports not made; .pbix not saved yet
 - Overall: on track
 
 ## Session entries (newest at the bottom)
@@ -346,3 +346,23 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Repeat rate 2.52% vs 3.03%, gap -0.51 points, CI [-0.91, -0.11], z = -2.31, p = 0.0209, h = -0.031
   - Estimate: about 32 extra repeat customers if the whole gap were caused by lateness (range about 7 to 58)
 - Next session first task: Thu 17 Dec - Step 9a: export Step 7 tables to data/processed/, then Power BI basics
+
+### Thu 17 Dec 2026 - Day 18 - Step 9a: Power BI exports and first visuals
+- Hours spent: 3
+- Done:
+  - Exported and checked fact_orders.csv (96,204 lines), repeat_by_first_bucket.csv (5 lines), state_delivery.csv (28 lines); cohort_retention.csv re-checked (120 lines, 7 columns)
+  - Loaded fact_orders into Power BI (96,203 rows); column types OK
+  - Measures: Orders, Total Revenue, AOV, Orders Display
+  - Cards: Total Revenue, Orders 96,203, AOV 137.00; monthly revenue line chart (Jan 2017 - Aug 2018)
+  - Reconciled Nov 2017: gap of 117.30 explained by 1 excluded order; all 8 excluded orders total 1,249.18
+  - Decisions 95-100 logged
+- In progress:
+  - sql/07_powerbi_exports.sql (6 queries to paste, then push with the 3 new CSVs)
+  - .pbix not saved yet (title bar said "Untitled")
+  - Other CSVs not loaded into Power BI; no relationships built yet
+  - m_score 4 lower-bound check; resume bullet 4 not reviewed
+- Blocked (and why): none (fixed: Count Distinct missing because order_id was in Categories; circular dependency from a messy formula bar)
+- Key numbers found:
+  - fact_orders checksums: 96,203 orders, revenue 13,179,777.95, AOV 137.00, 6,531 late, 95,560 reviewed, avg review 4.16
+  - Power BI Nov 2017 revenue 987,648.07 vs SQL 987,765.37 (117.30 = 1 excluded order)
+- Next session first task: Fri 18 Dec - Step 9b: save .pbix, load the other CSVs, Model view, build Page 1

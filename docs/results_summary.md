@@ -115,7 +115,20 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Two-proportion z-test | z = -2.31, p = 0.0209 | Cell 5 | 16 Dec |
 | Cohen's h (repeat rate) | -0.031 | Cell 5 | 16 Dec |
 | Estimate: extra repeat customers with CI range | about 32, range about 7 to 58. ESTIMATE; assumes the whole gap is caused by lateness | my arithmetic from Cell 5 | 16 Dec |
+| Overall avg review score (order_delivery) | 4.16 (95,560 reviewed orders) | Export 1 checksum | 17 Dec |
+| Dashboard revenue (fact_orders) | 13,179,777.95 | Export 1 checksum | 17 Dec |
+| Dashboard AOV | 137.00 | Export 1 checksum | 17 Dec |
+| Revenue of the 8 orders with no delivery date | 1,249.18 (13,181,027.13 minus 13,179,777.95) | Gap query | 17 Dec |
+| The 8 orders by purchase month | May 2017: 1 (179.00); Nov 2017: 1 (117.30); Jun 2018: 3 (485.89); Jul 2018: 3 (466.99) | Gap query | 17 Dec |
+| Nov 2017 revenue, Power BI vs SQL | 987,648.07 vs 987,765.37 (gap 117.30, explained) | Power BI chart | 17 Dec |
+| State 4: PI | 475 orders, 13.89% late, 0.64% of revenue | state_delivery.csv | 17 Dec |
+| State 5: CE | 1,273 orders, 13.83% late, 1.65% of revenue | state_delivery.csv | 17 Dec |
+| Step 8: avg review, on time vs late | 4.29 vs 2.27 (late scores 2.02 lower), Cohen's d = -1.71 | stats_tests.ipynb (from 16 Dec log) | 16 Dec |
+| Step 8: repeat rate, on time vs late | 3.03% vs 2.52% (gap -0.51 points), p = 0.0209, h = -0.031 | stats_tests.ipynb (from 16 Dec log) | 16 Dec |
+| Power BI exports | fact_orders.csv 96,204 lines (12.2 MB); cohort_retention.csv 120; repeat_by_first_bucket.csv 5; state_delivery.csv 28 | data/processed | 17 Dec |
 
+
+Note: dashboard revenue (13,179,777.95) is 1,249.18 below the full delivered revenue (13,181,027.13) because 8 delivered orders have no delivery date and are not in order_delivery. Never SUM or average late % across states; the national late % (6.79%) comes from fact_orders.
 Note: repeat rate by delay bucket counts a customer as repeat only if a later delivered order exists inside Jan 2017 - Aug 2018. Customers whose first order was late in the window had less time to return, so the gap may be slightly exaggerated. Late buckets have only 42 to 74 repeat customers. State shares use 96,203 orders (not 96,211), so they differ slightly from KPI 3. Late % by state is by customer state, not seller state. All of this is association, not cause.
 Note: retention counts a customer in month N only if they ordered in (cohort month + N). Same-month repeats and returns after month 6 are not included, so these figures are not comparable with the 3.00% repeat rate. Do not add the monthly percentages together.
 Note: RFM revenue shares are historical spend, not predicted value. The heatmap grid sums to about 94.4% because of rounding; the exact F1 share is about 94.5%.
