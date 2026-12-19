@@ -126,8 +126,26 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Step 8: avg review, on time vs late | 4.29 vs 2.27 (late scores 2.02 lower), Cohen's d = -1.71 | stats_tests.ipynb (from 16 Dec log) | 16 Dec |
 | Step 8: repeat rate, on time vs late | 3.03% vs 2.52% (gap -0.51 points), p = 0.0209, h = -0.031 | stats_tests.ipynb (from 16 Dec log) | 16 Dec |
 | Power BI exports | fact_orders.csv 96,204 lines (12.2 MB); cohort_retention.csv 120; repeat_by_first_bucket.csv 5; state_delivery.csv 28 | data/processed | 17 Dec |
+| fact_items export | 109,872 rows, 96,203 distinct orders, SUM(price) 13,179,777.95, 74 categories | Export 5 checksum | 18 Dec |
+| fact_payments export | 98,380 rows, 96,203 distinct orders, total payment value 15,374,496.52 (grouped sum = order-level sum) | Export 6 checksums | 18 Dec |
+| Extra payment rows (orders with 2+ payment types) | 2,177 (98,380 minus 96,203) | my arithmetic | 18 Dec |
+| rfm_segments loaded in Power BI | 93,104 rows | Power BI Table view | 18 Dec |
+| Power BI relationships (final) | 3: fact_items, fact_payments and dim_date to fact_orders (one to many, single direction) | Manage relationships | 18 Dec |
+| dim_date | 608 days, 1 Jan 2017 to 31 Aug 2018 | Power BI Table view | 18 Dec |
+| Dashboard KPI cards (Page 1) | Total Revenue 13.18M; Orders 96,203; AOV 137.00; Avg Review 4.16; Late Delivery 6.79%; Repeat Customer 3.00% | Power BI cards, match SQL | 18 Dec |
+| Top 3 categories (dashboard) | health_beauty 1,229,557.50; watches_gifts 1,163,187.91; bed_bath_table 1,022,955.77 | Chart tooltips | 18 Dec |
+| Top 3 categories, combined | 3,415,701.18 = about 25.9% of 13,179,777.95. ESTIMATE of share, my arithmetic | my arithmetic | 18 Dec |
+| Top 3 states (dashboard) | SP 5,054,516.95 (38.35%); RJ 1,751,433.85 (13.29%); MG 1,548,206.88 (11.75%) | Chart tooltips | 18 Dec |
+| Top 3 states, combined | 8,354,157.68 = about 63.4% of dashboard revenue | my arithmetic | 18 Dec |
+| Payment value share (dashboard) | credit_card 12.06M (78.46%); boleto 2.76M (17.97%); voucher 0.34M (2.23%); debit_card in the legend, share not read | Donut labels | 18 Dec |
+| Payment value total (dashboard) | 15.37M on the card (15,374,496.52 from SQL checksums). Includes freight, not revenue | Temp card, Export 6 | 18 Dec |
+| Payment value of the 8 excluded orders | 1,378.92 (15,375,875.44 minus 15,374,496.52). Not queried | my arithmetic | 18 Dec |
+| MoM growth in Power BI | Feb 2017 +109.5%; Mar 2017 +53.4%; Nov 2017 +52.4%; Dec 2017 -26.5%; Jan 2017 blank; Jan 2018 +27.4% (matches SQL where SQL was quoted) | Check table (dim_date axis) | 18 Dec |
+| Revenue, Nov 2017 and Dec 2017 (dashboard) | 987,648.07 and 726,033.19; together 1,713,681.26 (slicer test) | Check table, Total Revenue card | 18 Dec |
 
 
+
+Note: Page 1 cards for state and date slicers: Repeat Customer % uses rfm_segments, which is stand-alone, so it stays 3.00% under any slicer. Category Revenue and Payment Value are filtered through fact_orders; a category slicer would not filter fact_orders, so none was built. Payment value includes freight and vouchers and is not revenue. The Total row of the MoM check table is not a monthly value; never quote it.
 Note: dashboard revenue (13,179,777.95) is 1,249.18 below the full delivered revenue (13,181,027.13) because 8 delivered orders have no delivery date and are not in order_delivery. Never SUM or average late % across states; the national late % (6.79%) comes from fact_orders.
 Note: repeat rate by delay bucket counts a customer as repeat only if a later delivered order exists inside Jan 2017 - Aug 2018. Customers whose first order was late in the window had less time to return, so the gap may be slightly exaggerated. Late buckets have only 42 to 74 repeat customers. State shares use 96,203 orders (not 96,211), so they differ slightly from KPI 3. Late % by state is by customer state, not seller state. All of this is association, not cause.
 Note: retention counts a customer in month N only if they ordered in (cohort month + N). Same-month repeats and returns after month 6 are not included, so these figures are not comparable with the 3.00% repeat rate. Do not add the monthly percentages together.

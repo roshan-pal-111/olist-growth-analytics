@@ -9,10 +9,10 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 3
-- Current step: Step 9a in progress. 4 export CSVs checked, fact_orders loaded in Power BI, 3 KPI cards and monthly revenue line chart reconciled to SQL.
-- Next planned task: Fri 18 Dec - Step 9b: save .pbix, load the other CSVs, check Model view, build Page 1 (Executive Summary).
-- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check; resume bullet 4 not reviewed; fact_items and seller_summary exports not made; .pbix not saved yet
-- Overall: on track
+- Current step: Step 9b DONE (Power BI Page 1 functionally complete, all numbers reconciled to SQL). Layout and polish are planned for Wed 23 Dec.
+- Next planned task: Sat 19 Dec - Step 9c: Page 2 (Customer and Retention): cohort heatmap matrix, retention curve, RFM segments, one-time vs repeat card. Begin Page 3 if time allows.
+- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check; resume bullet 4 not reviewed; MoM growth not yet shown on the line chart; temporary MoM check table to delete; confirm Category Revenue home table is fact_items; seller_summary export not made; category slicer skipped on purpose (document in README)
+- Overall: on track, but the Fri 18 Dec session ran well past the planned 2-3 hours. Do not start polish before 23 Dec.
 
 ## Session entries (newest at the bottom)
 
@@ -366,3 +366,24 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - fact_orders checksums: 96,203 orders, revenue 13,179,777.95, AOV 137.00, 6,531 late, 95,560 reviewed, avg review 4.16
   - Power BI Nov 2017 revenue 987,648.07 vs SQL 987,765.37 (117.30 = 1 excluded order)
 - Next session first task: Fri 18 Dec - Step 9b: save .pbix, load the other CSVs, Model view, build Page 1
+
+### Fri 18 Dec 2026 - Day 19 - Step 9b: Power BI Page 1 (Executive Summary)
+- Hours spent: 4
+- Done:
+  - Exports: fact_items.csv (109,872 rows), fact_payments.csv (98,380 rows); rfm_segments.csv loaded (93,104 rows)
+  - Model: 3 relationships (fact_items, fact_payments, dim_date to fact_orders); deleted 3 auto-created ones
+  - dim_date (608 days) created, related, marked as date table
+  - Measures: Avg Review Score, Late Delivery %, Repeat Customer %, Category Revenue, Payment Value, Revenue Last Month, MoM Growth %
+  - Page 1: 6 KPI cards, revenue line, top 10 categories, top 10 states, payment donut, state and date slicers; all reconciled to SQL
+  - Decisions 101-112 logged
+- In progress:
+  - MoM growth is not yet shown on the line chart
+  - Temporary MoM check table: delete it
+  - Decision 100 (recheck decision 18); m_score 4 lower-bound check; resume bullet 4 not reviewed
+- Blocked (and why): none (fixed: review_score loaded as Text; selected bar filtered the temp card; MoM table built on the wrong date column)
+- Key numbers found:
+  - Avg review 4.16; late 6.79%; repeat customer 3.00%; payment value 15,374,496.52
+  - Top categories: health_beauty 1,229,557.50; watches_gifts 1,163,187.91; bed_bath_table 1,022,955.77
+  - Top states: SP 5,054,516.95; RJ 1,751,433.85; MG 1,548,206.88
+  - Nov to Dec 2017 revenue 1,713,681.26
+- Next session first task: Sat 19 Dec - Step 9c: Page 2 (cohort heatmap matrix, retention curve, RFM segments, one-time vs repeat card)

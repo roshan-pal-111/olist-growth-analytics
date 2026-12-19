@@ -104,4 +104,32 @@ JOIN orders o ON o.order_id = co.order_id
 WHERE o.order_delivered_customer_date IS NULL
 GROUP BY co.order_month
 ORDER BY co.order_month;
-...
+
+
+-- Export 5: fact_items (one row per order item, delivered orders WITH a delivery date)
+-- Checked: 109,872 rows, 96,203 orders, SUM(price) 13,179,777.95, 74 categories (decision 101)
+SELECT oi.order_id,
+       oi.order_item_id,
+       oi.product_id,
+       oi.seller_id,
+       COALESCE(t.product_category_name_english,
+                p.product_category_name,
+                'unknown')          AS category_english,
+       oi.price,
+       oi.freight_value
+FROM order_items oi
+JOIN order_delivery od             ON od.order_id = oi.order_id
+JOIN products p                    ON p.product_id = oi.product_id
+LEFT JOIN category_translation t   ON t.product_category_name = p.product_category_name
+ORDER BY oi.order_id, oi.order_item_id;
+
+-- Export 6: fact_payments (one row per order x payment_type)
+-- Checked: 98,380 rows, 96,203 orders, total 15,374,496.52 (decision 102)
+SELECT op.order_id,
+       op.payment_type,
+       COUNT(*)              AS payment_rows,
+       SUM(op.payment_value) AS payment_value
+FROM order_payments op
+JOIN order_delivery od ON od.order_id = op.order_id
+GROUP BY op.order_id, op.payment_type
+ORDER BY op.order_id, op.payment_type;
