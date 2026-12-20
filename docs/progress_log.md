@@ -8,11 +8,11 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
-- Current week: 3
-- Current step: Step 9c DONE (Power BI Page 2 complete, all numbers reconciled to SQL, .pbix saved). Page 1 and Page 2 are functionally complete. Layout and polish are planned for Wed 23 Dec.
-- Next planned task: Mon 21 Dec - Step 9d: Page 3 (Delivery and Seller Performance): review score by delay bucket, repeat rate by delay bucket, late % by state, seller table, actual vs estimated days card.
-- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check; resume bullet 4 not reviewed; MoM growth not yet shown on the Page 1 line chart; temporary MoM check table to delete; Category Revenue home table (confirm fact_items); seller_summary export not made; category slicer skipped on purpose (document in README); README note that Page 2 ignores the Page 1 slicers; Page 2 line smoothing still on (cosmetic); Repeat Customer % home table still cohort_retention (optional)
-- Overall: Page 2 ran one day behind the plan, so Page 3 moved from Sun 20 Dec to Mon 21 Dec. If time gets tight, the extensions (A/B simulation, Online Retail II) move to after the first applications. Dashboard, memo and README come first.
+- Current week: 4 (Week 3 completed on 20 Dec)
+- Current step: Step 9d DONE (20 Dec). All 3 Power BI pages are functionally complete and reconciled to SQL or pandas. Week 3 checkpoint passed.
+- Next planned task: Mon 21 Dec (Week 4 start) - Extension A, free-shipping A/B simulation. Then Extension B, dashboard polish, memo, README, pitch.
+- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check; resume bullet 4 not reviewed; MoM growth not yet on the Page 1 line chart; temporary MoM check table to delete; Category Revenue home table (confirm fact_items); category slicer skipped on purpose (document in README); README notes: Page 2 and the Page 3 state chart, repeat-rate chart and seller tables are stand-alone and ignore slicers, seller revenue is built from clean_orders so it differs from Page 1 by up to 1,249.18; polish: line smoothing, long chart subtitles, "Sum of ..." table headers, Page 3 layout (cards cut off, charts small); Repeat Customer % home table (optional)
+- Overall: On plan. Week 3 finished on 20 Dec. If time gets tight, the memo and polish come before the extensions.
 
 ## Session entries (newest at the bottom)
 
@@ -409,3 +409,20 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - RFM totals 93,104 customers, 13,181,027.13 revenue (includes the 8 orders with no delivery date)
   - Avg spend per customer: New - High Value 267.06, Lost 110.31, At Risk - High Value 304.23
 - Next session first task: Mon 21 Dec - Step 9d: Page 3, start with review score by delay bucket
+
+### Sun 20 Dec 2026 - Day 21 - Step 9d: Power BI Page 3 (Delivery and Seller Performance)
+- Hours spent: 3
+- Done:
+  - Review by delay bucket, repeat rate by first-order bucket, late % by state (top 10), 2 delivery cards (actual vs estimated days)
+  - Export 7 seller_summary.csv (625 sellers, 626 lines); Top 10 and Bottom 10 seller tables
+  - All Page 3 numbers reconciled to SQL or pandas; decisions 120-126 logged
+  - Week 3 checkpoint passed
+- In progress:
+  - Layout polish for all 3 pages (dashboard polish step)
+- Blocked (and why): none (fixed: Bottom 10 table filter was on seller_state instead of seller_short)
+- Key numbers found:
+  - Review by bucket 4.29 / 3.29 / 2.10 / 1.70; repeat rate by first-order bucket 3.03 / 2.42 / 2.40 / 2.66%
+  - Actual vs estimated delivery 12.5 vs 24.3 days
+  - Top 10 sellers revenue 1,753,401.00 (about 13.3%); 9 of 10 in SP
+  - Worst-reviewed seller (30+ orders): 1ca7077d, 2.39
+- Next session first task: Mon 21 Dec - Extension A, free-shipping A/B simulation

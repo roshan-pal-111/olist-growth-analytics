@@ -151,10 +151,24 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Avg spend per customer | New - High Value 267.06; Lost 110.31; At Risk - High Value 304.23; New 55.51; At Risk 55.41; Loyal 251.87; Champions 271.03; all customers 141.57 | Segment table | 19 Dec |
 | Page 2 cards | Repeat Customer 3.00%; One-time Customer 97.00% | Power BI cards, match decisions 54 and 64 | 19 Dec |
 | Page 2 stand-alone visuals | Heatmap, curve, RFM bar chart, segment table and cards do not respond to Page 1 slicers | Decisions 103, 105, 119 | 19 Dec |
+| Page 3: avg review by delay bucket | 4.29 / 3.29 / 2.10 / 1.70 | Power BI, matches decision 81 | 20 Dec |
+| Page 3: repeat rate by first-order bucket | 3.03% / 2.42% / 2.40% / 2.66% | Power BI, matches decision 84 | 20 Dec |
+| Page 3: late % by state, top 10 | AL 21.46; MA 17.53; SE 15.36; PI 13.89; CE 13.83; RR 12.50 (40 orders, 5 late); BA 12.17; RJ 12.14; PA 11.25 (942 orders, 106 late); ES 10.74 (1,992 orders, 214 late) | state_delivery.csv, matches chart | 20 Dec |
+| Page 3: avg delivery vs estimated days | 12.5 vs 24.3 | Power BI cards, match decision 79 | 20 Dec |
+| seller_summary export | 625 sellers (30+ orders), 626 CSV lines | Export 7 | 20 Dec |
+| seller_short uniqueness | 3,095 sellers, 3,095 distinct 8-character prefixes | Collision check | 20 Dec |
+| Top seller | 4869f7a5 (SP): 1,124 orders, 226,987.93, avg review 4.15, late 10.50% | seller_summary | 20 Dec |
+| Top 10 sellers combined revenue | 1,753,401.00 (about 13.3% of 13,181,027.13; share is my arithmetic) | Power BI table total, matches KPI 6a | 20 Dec |
+| Top 10 sellers: location and range | 9 of 10 in SP (BA at rank 2); late % 3.45% to 10.50%; lowest review 3.50 (7c67e144, rank 5) | seller_summary | 20 Dec |
+| Bottom 10 sellers by avg review (30+ orders) | 2.39 (1ca7077d) to 3.34 (ad781527); verified against pandas | seller_summary | 20 Dec |
+| Bottom 10: high late rates | 4 of 10 above 20% late: 54965bbe 30.14%, ad781527 31.58%, 2a1348e9 27.08%, a49928bc 21.88% (national 6.79%) | seller_summary | 20 Dec |
+| Bottom 10 combined revenue | 104,909.73 (about 0.8% of revenue). ESTIMATE of share, my arithmetic | my arithmetic | 20 Dec |
 
 
 
 
+
+Note: Page 3 seller tables and the state and repeat-rate charts are stand-alone and ignore slicers. Seller revenue comes from clean_orders (96,211 orders), so it can differ from Page 1 (96,203 orders) by up to 1,249.18 in total. Seller late % and reviews are order-level; multi-seller orders share them. Low-review sellers have 38 to 187 orders, so their figures are unstable. All of this is association, not cause.
 Note: Page 2 (Customer and Retention) is built from stand-alone tables (cohort_retention, rfm_segments), so the Page 1 state and date slicers do not change it. Its revenue total (13,181,027.13) includes 8 delivered orders with no delivery date; Page 1 (13,179,777.95) excludes them. Customer and revenue shares are historical spend, not predicted value. Suggested actions are hypotheses, not tested results.
 Note: Page 1 cards for state and date slicers: Repeat Customer % uses rfm_segments, which is stand-alone, so it stays 3.00% under any slicer. Category Revenue and Payment Value are filtered through fact_orders; a category slicer would not filter fact_orders, so none was built. Payment value includes freight and vouchers and is not revenue. The Total row of the MoM check table is not a monthly value; never quote it.
 Note: dashboard revenue (13,179,777.95) is 1,249.18 below the full delivered revenue (13,181,027.13) because 8 delivered orders have no delivery date and are not in order_delivery. Never SUM or average late % across states; the national late % (6.79%) comes from fact_orders.

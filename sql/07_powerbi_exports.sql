@@ -133,3 +133,56 @@ FROM order_payments op
 JOIN order_delivery od ON od.order_id = op.order_id
 GROUP BY op.order_id, op.payment_type
 ORDER BY op.order_id, op.payment_type;
+
+-- Export 7: seller_summary (one row per seller with 30+ delivered orders)
+-- Same logic as KPI 6c in 03_kpi_queries.sql, without LIMIT 10.
+WITH seller_rev AS (
+    -- Item-level revenue per seller (clean_orders is only a filter)
+    SELECT oi.seller_id,
+           COUNT(DISTINCT oi.order_id) AS orders,
+           ROUND(SUM(oi.price), 2)     AS revenue
+    FROM order_items oi
+    JOIN clean_orders co ON co.order_id = oi.order_id
+    GROUP BY oi.seller_id
+),
+seller_orders AS (
+    -- Each order counted once per seller (decision 41)
+    SELECT DISTINCT oi.seller_id, oi.order_id
+    FROM order_items oi
+    JOIN clean_orders co ON co.order_id = oi.order_id
+),
+order_delay AS (
+    -- Delay per order; orders with no delivery date are left out (decision 42)
+    SELECT o.order_id,
+           o.order_delivered_customer_date::date
+         - o.order_estimated_delivery_date::date AS delay_days
+    FROM orders o
+    JOIN clean_orders co ON co.order_id = o.order_id
+    WHERE o.order_delivered_customer_date IS NOT NULL
+),
+seller_quality AS (
+    -- Order-level review and delay, averaged per seller
+    SELECT so.seller_id,
+           ROUND(AVG(co.review_score), 2)  AS avg_review,
+           ROUND(AVG(d.delay_days), 2)     AS avg_delay_days,
+           ROUND(100.0 * COUNT(*) FILTER (WHERE d.delay_days > 0)
+                 / COUNT(d.delay_days), 2) AS late_pct
+    FROM seller_orders so
+    JOIN clean_orders co    ON co.order_id = so.order_id
+    LEFT JOIN order_delay d ON d.order_id  = so.order_id
+    GROUP BY so.seller_id
+)
+SELECT r.seller_id,
+       LEFT(r.seller_id, 8)                   AS seller_short,  -- readable label for the table
+       s.seller_state,
+       r.orders,
+       r.revenue,
+       q.avg_review,
+       q.avg_delay_days,
+       q.late_pct,
+       RANK() OVER (ORDER BY r.revenue DESC)  AS revenue_rank
+FROM seller_rev r
+JOIN seller_quality q ON q.seller_id = r.seller_id
+JOIN sellers s        ON s.seller_id = r.seller_id
+WHERE r.orders >= 30                           -- decisions 44, 46
+ORDER BY revenue_rank;
