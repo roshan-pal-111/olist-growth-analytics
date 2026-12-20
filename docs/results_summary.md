@@ -142,9 +142,20 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Payment value of the 8 excluded orders | 1,378.92 (15,375,875.44 minus 15,374,496.52). Not queried | my arithmetic | 18 Dec |
 | MoM growth in Power BI | Feb 2017 +109.5%; Mar 2017 +53.4%; Nov 2017 +52.4%; Dec 2017 -26.5%; Jan 2017 blank; Jan 2018 +27.4% (matches SQL where SQL was quoted) | Check table (dim_date axis) | 18 Dec |
 | Revenue, Nov 2017 and Dec 2017 (dashboard) | 987,648.07 and 726,033.19; together 1,713,681.26 (slicer test) | Check table, Total Revenue card | 18 Dec |
+| cohort_retention in Power BI | 119 rows, 7 columns, no relationships | Table view, Model view | 19 Dec |
+| Heatmap checks | Feb 2017 M1 0.18; Oct 2017 M1 0.72; Nov 2017 M6 0.11; Aug 2018 row only month 0 | Power BI matrix, match decisions 57-59 | 19 Dec |
+| Avg retention curve (14 mature cohorts, base 55,267) | M1 0.48; M2 0.36; M3 0.26; M4 0.29; M5 0.24; M6 0.23 (percent) | Power BI line chart, match SQL | 19 Dec |
+| Segment customers (Power BI) | Lost 32,748; New 21,605; New - High Value 14,441; At Risk 11,093; At Risk - High Value 10,428; Loyal 1,594; Champions 1,195; total 93,104 | Temp table, match SQL | 19 Dec |
+| Segment revenue total (Power BI) | 13,181,027.13 (includes the 8 orders with no delivery date; Page 1 is 13,179,777.95) | Temp table | 19 Dec |
+| Customer share vs revenue share (percent) | New - High Value 15.5 vs 29.3; Lost 35.2 vs 27.4; At Risk - High Value 11.2 vs 24.1; New 23.2 vs 9.1; At Risk 11.9 vs 4.7; Loyal 1.7 vs 3.0; Champions 1.3 vs 2.5 | Bar chart labels | 19 Dec |
+| Avg spend per customer | New - High Value 267.06; Lost 110.31; At Risk - High Value 304.23; New 55.51; At Risk 55.41; Loyal 251.87; Champions 271.03; all customers 141.57 | Segment table | 19 Dec |
+| Page 2 cards | Repeat Customer 3.00%; One-time Customer 97.00% | Power BI cards, match decisions 54 and 64 | 19 Dec |
+| Page 2 stand-alone visuals | Heatmap, curve, RFM bar chart, segment table and cards do not respond to Page 1 slicers | Decisions 103, 105, 119 | 19 Dec |
 
 
 
+
+Note: Page 2 (Customer and Retention) is built from stand-alone tables (cohort_retention, rfm_segments), so the Page 1 state and date slicers do not change it. Its revenue total (13,181,027.13) includes 8 delivered orders with no delivery date; Page 1 (13,179,777.95) excludes them. Customer and revenue shares are historical spend, not predicted value. Suggested actions are hypotheses, not tested results.
 Note: Page 1 cards for state and date slicers: Repeat Customer % uses rfm_segments, which is stand-alone, so it stays 3.00% under any slicer. Category Revenue and Payment Value are filtered through fact_orders; a category slicer would not filter fact_orders, so none was built. Payment value includes freight and vouchers and is not revenue. The Total row of the MoM check table is not a monthly value; never quote it.
 Note: dashboard revenue (13,179,777.95) is 1,249.18 below the full delivered revenue (13,181,027.13) because 8 delivered orders have no delivery date and are not in order_delivery. Never SUM or average late % across states; the national late % (6.79%) comes from fact_orders.
 Note: repeat rate by delay bucket counts a customer as repeat only if a later delivered order exists inside Jan 2017 - Aug 2018. Customers whose first order was late in the window had less time to return, so the gap may be slightly exaggerated. Late buckets have only 42 to 74 repeat customers. State shares use 96,203 orders (not 96,211), so they differ slightly from KPI 3. Late % by state is by customer state, not seller state. All of this is association, not cause.

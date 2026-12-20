@@ -9,10 +9,10 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 3
-- Current step: Step 9b DONE (Power BI Page 1 functionally complete, all numbers reconciled to SQL). Layout and polish are planned for Wed 23 Dec.
-- Next planned task: Sat 19 Dec - Step 9c: Page 2 (Customer and Retention): cohort heatmap matrix, retention curve, RFM segments, one-time vs repeat card. Begin Page 3 if time allows.
-- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check; resume bullet 4 not reviewed; MoM growth not yet shown on the line chart; temporary MoM check table to delete; confirm Category Revenue home table is fact_items; seller_summary export not made; category slicer skipped on purpose (document in README)
-- Overall: on track, but the Fri 18 Dec session ran well past the planned 2-3 hours. Do not start polish before 23 Dec.
+- Current step: Step 9c DONE (Power BI Page 2 complete, all numbers reconciled to SQL, .pbix saved). Page 1 and Page 2 are functionally complete. Layout and polish are planned for Wed 23 Dec.
+- Next planned task: Mon 21 Dec - Step 9d: Page 3 (Delivery and Seller Performance): review score by delay bucket, repeat rate by delay bucket, late % by state, seller table, actual vs estimated days card.
+- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check; resume bullet 4 not reviewed; MoM growth not yet shown on the Page 1 line chart; temporary MoM check table to delete; Category Revenue home table (confirm fact_items); seller_summary export not made; category slicer skipped on purpose (document in README); README note that Page 2 ignores the Page 1 slicers; Page 2 line smoothing still on (cosmetic); Repeat Customer % home table still cohort_retention (optional)
+- Overall: Page 2 ran one day behind the plan, so Page 3 moved from Sun 20 Dec to Mon 21 Dec. If time gets tight, the extensions (A/B simulation, Online Retail II) move to after the first applications. Dashboard, memo and README come first.
 
 ## Session entries (newest at the bottom)
 
@@ -387,3 +387,25 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Top states: SP 5,054,516.95; RJ 1,751,433.85; MG 1,548,206.88
   - Nov to Dec 2017 revenue 1,713,681.26
 - Next session first task: Sat 19 Dec - Step 9c: Page 2 (cohort heatmap matrix, retention curve, RFM segments, one-time vs repeat card)
+
+### Sat 19 Dec 2026 - Day 20 - Step 9c: Power BI Page 2 (Customer and Retention)
+- Hours spent: [your actual hours]
+- Done:
+  - cohort_retention checked in Power BI (119 rows, types OK, no relationships)
+  - Cohort heatmap matrix (plain cohort_month, gradient 0 to 0.75, empty cells not coloured)
+  - Avg Retention % measure and line chart, M1 to M6, 14 mature cohorts
+  - RFM measures: Segment Customers, Segment Revenue, Customer Share %, Revenue Share %, Avg Spend per Customer, Suggested Action, One-time Customer %
+  - Bar chart (customer share vs revenue share), segment table with actions, Repeat and One-time cards
+  - All numbers reconciled to SQL; .pbix saved
+  - Decisions 113-119 logged
+- In progress:
+  - Line smoothing still on (cosmetic, polish on 23 Dec)
+  - Page 2 layout polish (23 Dec)
+  - Page 3 not started
+- Blocked (and why): none (fixed: date hierarchy in Rows, filter not applied, sort axis menu hard to find)
+- Key numbers found:
+  - Avg retention M1 0.48%, M2 0.36%, M3 0.26%, M4 0.29%, M5 0.24%, M6 0.23% (Power BI = SQL)
+  - One-time customers 97.00%, repeat 3.00%
+  - RFM totals 93,104 customers, 13,181,027.13 revenue (includes the 8 orders with no delivery date)
+  - Avg spend per customer: New - High Value 267.06, Lost 110.31, At Risk - High Value 304.23
+- Next session first task: Mon 21 Dec - Step 9d: Page 3, start with review score by delay bucket
