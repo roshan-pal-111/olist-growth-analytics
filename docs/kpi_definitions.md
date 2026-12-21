@@ -25,3 +25,4 @@ If a definition changes, edit this file, log the change in decisions_log.md, and
 | Delay days | order_delivered_customer_date minus order_estimated_delivery_date, in days. Late = delay greater than 0. |
 | Delay buckets | On time or early (0 or less), 1-3 days late, 4-7 days late, 8 or more days late |
 | RFM segments | Ordered CASE, first match wins. Champions: F 2+ and R 4-5. Loyal: F 2+ (R 1-3). New - High Value: F 1, R 4-5, M 4-5. New: F 1, R 4-5. At Risk - High Value: F 1 and ((R 3, M 4-5) or (R 2, M 5)). At Risk: F 1, R 3. Lost: all other F 1 (R 1-2). "High Value" means m_score 4 or 5, not "big spender". |
+| 180-day later-day repeat rate (A/B baseline only) | Customers with a delivered order on a later date, within 180 days of their first delivered order / customers whose first order is at least 180 days before the latest purchase date in clean_orders. Does not replace Repeat rate. |

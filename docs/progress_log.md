@@ -8,11 +8,11 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
-- Current week: 4 (Week 3 completed on 20 Dec)
-- Current step: Step 9d DONE (20 Dec). All 3 Power BI pages are functionally complete and reconciled to SQL or pandas. Week 3 checkpoint passed.
-- Next planned task: Mon 21 Dec (Week 4 start) - Extension A, free-shipping A/B simulation. Then Extension B, dashboard polish, memo, README, pitch.
-- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check; resume bullet 4 not reviewed; MoM growth not yet on the Page 1 line chart; temporary MoM check table to delete; Category Revenue home table (confirm fact_items); category slicer skipped on purpose (document in README); README notes: Page 2 and the Page 3 state chart, repeat-rate chart and seller tables are stand-alone and ignore slicers, seller revenue is built from clean_orders so it differs from Page 1 by up to 1,249.18; polish: line smoothing, long chart subtitles, "Sum of ..." table headers, Page 3 layout (cards cut off, charts small); Repeat Customer % home table (optional)
-- Overall: On plan. Week 3 finished on 20 Dec. If time gets tight, the memo and polish come before the extensions.
+- Current week: 4 (21-27 Dec)
+- Current step: Extension A DONE (21 Dec). Free-shipping A/B simulation complete (baseline, sample size, simulated test, power check, conclusion). All 3 Power BI pages are functionally complete and reconciled.
+- Next planned task: Tue 22 Dec - Extension B, RFM on Online Retail II. Then dashboard polish (23 Dec), memo (24-25 Dec), README (26 Dec), pitch and applications (27 Dec).
+- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check (decision 76 appears to record it, so confirm and close); resume bullet 4 not reviewed; MoM growth not yet on the Page 1 line chart; temporary MoM check table to delete; Category Revenue home table (confirm fact_items); category slicer skipped on purpose (document in README); README notes: Page 2 and the Page 3 state chart, repeat-rate chart and seller tables are stand-alone and ignore slicers, and seller revenue is built from clean_orders so it differs from Page 1 by up to 1,249.18; polish: line smoothing, long chart subtitles, "Sum of ..." table headers, Page 3 layout (cards cut off, charts small); Repeat Customer % home table (optional)
+- Overall: On plan. If time gets tight, the memo and polish come before Extension B.
 
 ## Session entries (newest at the bottom)
 
@@ -426,3 +426,22 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Top 10 sellers revenue 1,753,401.00 (about 13.3%); 9 of 10 in SP
   - Worst-reviewed seller (30+ orders): 1ca7077d, 2.39
 - Next session first task: Mon 21 Dec - Extension A, free-shipping A/B simulation
+
+
+### Mon 21 Dec 2026 - Day 22 - Extension A: Free-shipping A/B simulation
+- Hours spent: 2
+- Done:
+  - 180-day later-day repeat rate baseline from clean_orders
+  - Sample size and run time for 10%, 20% and 30% relative lifts (statsmodels)
+  - Simulated experiment, two-proportion z-test, 95% CI, power check
+  - Guardrails, freight cost estimate and conclusion, labelled SIMULATION
+- In progress:
+  - Dashboard layout polish (23 Dec)
+  - Open gaps: decision 100, m_score 4 check, resume bullet 4, MoM on Page 1 chart, delete temp MoM table, README notes
+- Blocked (and why): none
+- Key numbers found:
+  - Eligible customers 55,778; 180-day repeat 3.12% (1,742); later-day only 1.98% (1,107)
+  - n per group: 81,274 (10% lift), 21,233 (20%), 9,834 (30%)
+  - Total run time: 33.1 / 13.1 / 9.3 months
+  - SIMULATED: control 1.92%, treatment 2.45%, diff 0.53 points, 95% CI [0.25, 0.81], z = 3.72, p = 0.0002, power 79.8%
+- Next session first task: Tue 22 Dec - Extension B, RFM on Online Retail II
