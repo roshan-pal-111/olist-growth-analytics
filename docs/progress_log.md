@@ -8,12 +8,11 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ## Current status (keep this block updated)
 
-- Current week: 4 (21-27 Dec)
-- Current step: Extension A DONE (21 Dec). Free-shipping A/B simulation complete (baseline, sample size, simulated test, power check, conclusion). All 3 Power BI pages are functionally complete and reconciled.
-- Next planned task: Tue 22 Dec - Extension B, RFM on Online Retail II. Then dashboard polish (23 Dec), memo (24-25 Dec), README (26 Dec), pitch and applications (27 Dec).
-- Open gaps: decision 100 (recheck decision 18); m_score 4 lower-bound check (decision 76 appears to record it, so confirm and close); resume bullet 4 not reviewed; MoM growth not yet on the Page 1 line chart; temporary MoM check table to delete; Category Revenue home table (confirm fact_items); category slicer skipped on purpose (document in README); README notes: Page 2 and the Page 3 state chart, repeat-rate chart and seller tables are stand-alone and ignore slicers, and seller revenue is built from clean_orders so it differs from Page 1 by up to 1,249.18; polish: line smoothing, long chart subtitles, "Sum of ..." table headers, Page 3 layout (cards cut off, charts small); Repeat Customer % home table (optional)
-- Overall: On plan. If time gets tight, the memo and polish come before Extension B.
-
+- Current week: 4
+- Current step: Extension A (21 Dec) and Extension B (22 Dec) DONE. All core analysis and the 3 dashboard pages are complete.
+- Next planned task: Wed 23 Dec - dashboard polish, screenshots, 2-3 minute screen recording. Then memo (24-25 Dec), README (26 Dec), LinkedIn, resume and pitch (27 Dec).
+- Open gaps: decision 100 (recheck decision 18); resume bullet 4 not reviewed; MoM growth not on the Page 1 line chart; delete temporary MoM check table; confirm Category Revenue home table; polish (line smoothing, long subtitles, "Sum of ..." headers, Page 3 layout); README notes (stand-alone visuals ignore slicers, seller and Page 1 revenue differ by up to 1,249.18, no category slicer); Repeat Customer % home table (optional)
+- Overall: On plan.
 ## Session entries (newest at the bottom)
 
 ### [Date] - Day [n] - Step [x]: [name]
@@ -389,7 +388,7 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 - Next session first task: Sat 19 Dec - Step 9c: Page 2 (cohort heatmap matrix, retention curve, RFM segments, one-time vs repeat card)
 
 ### Sat 19 Dec 2026 - Day 20 - Step 9c: Power BI Page 2 (Customer and Retention)
-- Hours spent: [your actual hours]
+- Hours spent: 3
 - Done:
   - cohort_retention checked in Power BI (119 rows, types OK, no relationships)
   - Cohort heatmap matrix (plain cohort_month, gradient 0 to 0.75, empty cells not coloured)
@@ -445,3 +444,19 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Total run time: 33.1 / 13.1 / 9.3 months
   - SIMULATED: control 1.92%, treatment 2.45%, diff 0.53 points, 95% CI [0.25, 0.81], z = 3.72, p = 0.0002, power 79.8%
 - Next session first task: Tue 22 Dec - Extension B, RFM on Online Retail II
+
+### Tue 22 Dec 2026 - Day 23 - Extension B: RFM on Online Retail II
+- Hours spent: 2
+- Done:
+  - Loaded both sheets, checked and removed the Dec 2010 overlap
+  - Cleaned in logged steps; built RFM and 7 segments
+  - Compared segment shape and revenue concentration with Olist; chart and conclusion
+  - Restart and Run All: totals match
+- In progress: none for Extension B
+- Blocked (and why): none
+- Key numbers found:
+  - 5,839 customers, 36,415 invoices, revenue 16,575,833.85 (GBP)
+  - Repeat customers 72.4% (Olist 3.00%)
+  - Champions + Loyal = 96.7% of revenue (Olist 5.51%)
+  - Top 20% of spenders = 76.6% of revenue (Olist 56.6%)
+- Next session first task: Wed 23 Dec - dashboard polish, screenshots, screen recording

@@ -163,11 +163,23 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Bottom 10 sellers by avg review (30+ orders) | 2.39 (1ca7077d) to 3.34 (ad781527); verified against pandas | seller_summary | 20 Dec |
 | Bottom 10: high late rates | 4 of 10 above 20% late: 54965bbe 30.14%, ad781527 31.58%, 2a1348e9 27.08%, a49928bc 21.88% (national 6.79%) | seller_summary | 20 Dec |
 | Bottom 10 combined revenue | 104,909.73 (about 0.8% of revenue). ESTIMATE of share, my arithmetic | my arithmetic | 20 Dec |
+| A/B baseline: eligible customers | 55,778 | ab_simulation.ipynb | 21 Dec |
+| A/B baseline: 180-day later-day repeat rate | 1.98% (1,107) | ab_simulation.ipynb | 21 Dec |
+| Sample size per group (10% / 20% / 30% lift) | 81,274 / 21,233 / 9,834 | ab_simulation.ipynb | 21 Dec |
+| Total run time (10% / 20% / 30% lift) | 33.1 / 13.1 / 9.3 months | ab_simulation.ipynb | 21 Dec |
+| SIMULATED result, control vs treatment | 1.92% vs 2.45%, diff 0.53 points, 95% CI [0.25, 0.81], p = 0.0002 | ab_simulation.ipynb | 21 Dec |
+| Simulated power | 79.8% | ab_simulation.ipynb | 21 Dec |
+| Online Retail II: customers / invoices | 5,839 / 36,415 | online_retail_rfm.ipynb | 22 Dec |
+| Online Retail II: revenue (GBP) | 16,575,833.85 | online_retail_rfm.ipynb | 22 Dec |
+| Repeat customers, Online Retail II vs Olist | 72.4% vs 3.0% | notebook, Step 5 | 22 Dec |
+| Champions + Loyal revenue share, vs Olist | 96.7% vs 5.51% | notebook, Step 6 | 22 Dec |
+| Top 20% spenders' revenue share, vs Olist | 76.6% vs 56.6% | notebook, rfm_base | 22 Dec |
 
 
 
 
-
+Note: the A/B test is a SIMULATION with an assumed lift, not evidence that free shipping works.
+Note: Online Retail II covers identified customers only; partial returns remain in revenue. Compare percentages with Olist, not money amounts.
 Note: Page 3 seller tables and the state and repeat-rate charts are stand-alone and ignore slicers. Seller revenue comes from clean_orders (96,211 orders), so it can differ from Page 1 (96,203 orders) by up to 1,249.18 in total. Seller late % and reviews are order-level; multi-seller orders share them. Low-review sellers have 38 to 187 orders, so their figures are unstable. All of this is association, not cause.
 Note: Page 2 (Customer and Retention) is built from stand-alone tables (cohort_retention, rfm_segments), so the Page 1 state and date slicers do not change it. Its revenue total (13,181,027.13) includes 8 delivered orders with no delivery date; Page 1 (13,179,777.95) excludes them. Customer and revenue shares are historical spend, not predicted value. Suggested actions are hypotheses, not tested results.
 Note: Page 1 cards for state and date slicers: Repeat Customer % uses rfm_segments, which is stand-alone, so it stays 3.00% under any slicer. Category Revenue and Payment Value are filtered through fact_orders; a category slicer would not filter fact_orders, so none was built. Payment value includes freight and vouchers and is not revenue. The Total row of the MoM check table is not a monthly value; never quote it.

@@ -136,6 +136,8 @@ Update at the end of every session and re-upload (replace the old version).
 | 128 | 21 Dec | A/B design | True lift is unknown | n/a | Design for a 20% relative lift (assumption), alpha 0.05, power 80%, 21,233 per group | A 10% lift would take about 33 months |
 | 129 | 21 Dec | ab_simulation.ipynb | A simulation could be mistaken for a real result | n/a | Label it SIMULATION; keep seed 42 | No customer received free shipping; changing seeds to get a result is p-hacking |
 | 130 | 21 Dec | A/B cost check | Free shipping also subsidises customers who would repeat anyway | n/a | ESTIMATE about 137 freight per extra repeat customer; check margin before rollout | 6 subsidised orders per 1 extra, at about 22.8 freight each; assumes 20% lift, one order per repeater, no threshold effect |
+| 131 | 22 Dec | Online Retail II, repeated lines | 11,620 exact repeats (counted before steps 5 and 6) | 0 removed | Keep | Assumed genuine; not verified |
+| 132 | 22 Dec | Online Retail II, segments | Comparing with Olist | 5,839 customers | Segment with f_bucket (1, 2, 3+) and the Olist rules | Same rules allow comparison; f_score quintiles are calculated but not used in segments |
 ---
 
 Note (20 Dec): Page 3 stand-alone visuals (repeat-rate chart, state chart, both seller tables) ignore slicers. The review-by-bucket chart and the two delivery cards come from fact_orders. Seller late % and reviews are order-level; 1,272 multi-seller orders share them (decision 41). All Page 3 findings are associations, not causes.
