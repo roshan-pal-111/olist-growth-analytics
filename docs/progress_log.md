@@ -9,9 +9,10 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ## Current status (keep this block updated)
 
 - Current week: 4
-- Current step: Extension A (21 Dec) and Extension B (22 Dec) DONE. All core analysis and the 3 dashboard pages are complete.
-- Next planned task: Wed 23 Dec - dashboard polish, screenshots, 2-3 minute screen recording. Then memo (24-25 Dec), README (26 Dec), LinkedIn, resume and pitch (27 Dec).
-- Open gaps: decision 100 (recheck decision 18); resume bullet 4 not reviewed; MoM growth not on the Page 1 line chart; delete temporary MoM check table; confirm Category Revenue home table; polish (line smoothing, long subtitles, "Sum of ..." headers, Page 3 layout); README notes (stand-alone visuals ignore slicers, seller and Page 1 revenue differ by up to 1,249.18, no category slicer); Repeat Customer % home table (optional)
+- Current step: Step 9 polish (23 Dec): all 3 dashboard pages polished. Extensions A and B done.
+- Next planned task: Thu 24 Dec - Step 10a memo draft. Then memo final (25 Dec), README and screen recording (26 Dec), LinkedIn, resume and pitch (27 Dec).
+- To confirm: git push with 3 screenshots; Page 2 retention line reads month 1 to 6; Page 3 state chart shows all 10 states; temporary MoM table deleted; Category Revenue home table is fact_items
+- Open gaps: decision 100 (recheck decision 18); resume bullet 4 not reviewed; screen recording pending; README notes (stand-alone visuals ignore slicers, seller and Page 1 revenue differ by up to 1,249.18, no category slicer); Repeat Customer % home table (optional)
 - Overall: On plan.
 ## Session entries (newest at the bottom)
 
@@ -460,3 +461,21 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
   - Champions + Loyal = 96.7% of revenue (Olist 5.51%)
   - Top 20% of spenders = 76.6% of revenue (Olist 56.6%)
 - Next session first task: Wed 23 Dec - dashboard polish, screenshots, screen recording
+
+### Wed 23 Dec 2026 - Day 24 - Step 9: Dashboard polish
+- Hours spent: 3
+- Done:
+  - Backup of .pbix saved outside the repo
+  - Page 1: MoM growth in tooltip, new layout, title, data labels, all 10 categories and states
+  - Page 2: new layout, title, readable heatmap, renamed headers
+  - Page 3: new layout, title, renamed headers, both seller tables show 10 rows
+- To confirm:
+  - git push succeeded, with 3 screenshots in dashboard/screenshots/
+  - Page 2 retention line reads month 1 to 6
+  - Page 3 state chart shows all 10 states
+  - Temporary MoM table deleted; Category Revenue home table is fact_items
+- In progress:
+  - 2-minute screen recording (moved to 26 Dec)
+- Blocked: none
+- Still open: decision 100; resume bullet 4; README notes
+- Next session first task: Thu 24 Dec - Step 10a, memo draft

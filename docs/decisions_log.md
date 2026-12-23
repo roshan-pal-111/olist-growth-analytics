@@ -138,6 +138,10 @@ Update at the end of every session and re-upload (replace the old version).
 | 130 | 21 Dec | A/B cost check | Free shipping also subsidises customers who would repeat anyway | n/a | ESTIMATE about 137 freight per extra repeat customer; check margin before rollout | 6 subsidised orders per 1 extra, at about 22.8 freight each; assumes 20% lift, one order per repeater, no threshold effect |
 | 131 | 22 Dec | Online Retail II, repeated lines | 11,620 exact repeats (counted before steps 5 and 6) | 0 removed | Keep | Assumed genuine; not verified |
 | 132 | 22 Dec | Online Retail II, segments | Comparing with Olist | 5,839 customers | Segment with f_bucket (1, 2, 3+) and the Olist rules | Same rules allow comparison; f_score quintiles are calculated but not used in segments |
+| 133 | 23 Dec | Page 1 line chart | Where to show MoM growth | n/a | Put it in the tooltip | A second axis would clutter the chart, and early spikes would flatten later months |
+| 134 | 23 Dec | Dashboard pages | Readers may assume Page 1 filters apply everywhere, or read gaps as causes | n/a | State the limits in the Page 2 and 3 subtitles | Stand-alone tables ignore those filters, and findings are associations |
+| 135 | 23 Dec | Page 2 segment table | Suggested actions are untested | 7 segments | Label the column as hypothesis | Avoids presenting ideas as results |
+| 136 | 23 Dec | Screen recording | Not essential for today | n/a | Move to 26 Dec | Memo and README come first |
 ---
 
 Note (20 Dec): Page 3 stand-alone visuals (repeat-rate chart, state chart, both seller tables) ignore slicers. The review-by-bucket chart and the two delivery cards come from fact_orders. Seller late % and reviews are order-level; 1,272 multi-seller orders share them (decision 41). All Page 3 findings are associations, not causes.
