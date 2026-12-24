@@ -142,6 +142,9 @@ Update at the end of every session and re-upload (replace the old version).
 | 134 | 23 Dec | Dashboard pages | Readers may assume Page 1 filters apply everywhere, or read gaps as causes | n/a | State the limits in the Page 2 and 3 subtitles | Stand-alone tables ignore those filters, and findings are associations |
 | 135 | 23 Dec | Page 2 segment table | Suggested actions are untested | 7 segments | Label the column as hypothesis | Avoids presenting ideas as results |
 | 136 | 23 Dec | Screen recording | Not essential for today | n/a | Move to 26 Dec | Memo and README come first |
+| 137 | 24 Dec | business memo | Choosing the headline: review gap is large (2.27 vs 4.29), repeat gap is small (3.03% vs 2.52%, h = -0.031) | 6,531 late orders | Lead delivery finding on review scores; show the repeat gap as small | The data does not support a strong repeat-revenue claim |
+| 138 | 24 Dec | business memo, impact estimate | Upside from the repeat gap is small: ESTIMATE about R$4,400 (R$1,000 to R$7,900) | 6,352 late first-order customers | Present as a ceiling with assumptions; rest the delivery case on reviews and customer experience | Assumes lateness causes the whole gap, which is not proven |
+| 139 | 24 Dec | business memo, recommendations | AL has the highest late rate (21.46%); RJ has far more late orders (22.89% of all) | 27 states | Investigate RJ first; test the credit and second-order offer against control groups | Volume matters for impact; offer effects are unknown |
 ---
 
 Note (20 Dec): Page 3 stand-alone visuals (repeat-rate chart, state chart, both seller tables) ignore slicers. The review-by-bucket chart and the two delivery cards come from fact_orders. Seller late % and reviews are order-level; 1,272 multi-seller orders share them (decision 41). All Page 3 findings are associations, not causes.

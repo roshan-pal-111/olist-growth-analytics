@@ -6,14 +6,11 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 
 ---
 
-## Current status (keep this block updated)
-
 - Current week: 4
-- Current step: Step 9 polish (23 Dec): all 3 dashboard pages polished. Extensions A and B done.
-- Next planned task: Thu 24 Dec - Step 10a memo draft. Then memo final (25 Dec), README and screen recording (26 Dec), LinkedIn, resume and pitch (27 Dec).
-- To confirm: git push with 3 screenshots; Page 2 retention line reads month 1 to 6; Page 3 state chart shows all 10 states; temporary MoM table deleted; Category Revenue home table is fact_items
-- Open gaps: decision 100 (recheck decision 18); resume bullet 4 not reviewed; screen recording pending; README notes (stand-alone visuals ignore slicers, seller and Page 1 revenue differ by up to 1,249.18, no category slicer); Repeat Customer % home table (optional)
-- Overall: On plan.
+- Current step: Step 10a (memo draft) DONE.
+- Next planned task: Fri 25 Dec - final memo PDF. Then README and screen recording (26 Dec), LinkedIn, resume and pitch (27 Dec).
+- Open gaps: memo charts and 2-page trim; screen recording; decision 100; resume bullet 4
+
 ## Session entries (newest at the bottom)
 
 ### [Date] - Day [n] - Step [x]: [name]
@@ -479,3 +476,16 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 - Blocked: none
 - Still open: decision 100; resume bullet 4; README notes
 - Next session first task: Thu 24 Dec - Step 10a, memo draft
+
+### Thu 24 Dec 2026 - Day 25 - Step 10a: Business memo draft
+- Hours spent: 2
+- Done:
+  - Memo draft (Word): summary, 3 findings, 3 recommendations, impact estimate, limitations, next steps
+  - Added 4 rows to results_summary.md (impact estimates, High Value customer count)
+  - Decisions 137-139 logged
+- In progress:
+  - Add charts and keep the memo to 2 pages
+- Blocked (and why): none
+- Key numbers found:
+  - ESTIMATE (ceiling): review average +0.13 stars; about 32 extra repeat customers; about R$4,400 item revenue
+- Next session first task: Fri 25 Dec - Step 10b: finalise memo, export reports/business_memo.pdf

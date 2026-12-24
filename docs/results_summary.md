@@ -174,6 +174,10 @@ Population: delivered orders, Jan 2017 - Aug 2018 (clean_orders view).
 | Repeat customers, Online Retail II vs Olist | 72.4% vs 3.0% | notebook, Step 5 | 22 Dec |
 | Champions + Loyal revenue share, vs Olist | 96.7% vs 5.51% | notebook, Step 6 | 22 Dec |
 | Top 20% spenders' revenue share, vs Olist | 76.6% vs 56.6% | notebook, rfm_base | 22 Dec |
+| ESTIMATE: avg review rise if late orders scored like on-time ones | about 0.13 stars (6,378 x 2.02 / 95,560); ceiling, assumes lateness causes the whole gap | memo, my arithmetic | 24 Dec |
+| ESTIMATE: extra item revenue from the repeat gap | about R$4,400, range R$1,000 to R$7,900 (32, 7, 58 customers x R$137); one extra order each, 20-month window | memo, my arithmetic | 24 Dec |
+| ESTIMATE: RJ share of the impact (22.89% of late orders) | review rise about 0.03 stars; about 7 repeat customers (2 to 13); about R$1,000 (R$200 to R$1,800); assumes RJ late orders behave like average | memo, my arithmetic | 24 Dec |
+| High Value one-time segments, customer count | 24,869 (14,441 + 10,428) | Segment summary, my arithmetic | 24 Dec |
 
 
 
