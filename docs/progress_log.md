@@ -7,9 +7,9 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 ---
 
 - Current week: 4
-- Current step: Step 10a (memo draft) DONE.
-- Next planned task: Fri 25 Dec - final memo PDF. Then README and screen recording (26 Dec), LinkedIn, resume and pitch (27 Dec).
-- Open gaps: memo charts and 2-page trim; screen recording; decision 100; resume bullet 4
+- Current step: Step 10b (final memo) DONE.
+- Next planned task: Sat 26 Dec - README, screen recording, clean repo. Then LinkedIn, resume and pitch (27 Dec).
+- Open gaps: screen recording; decision 100; resume bullet 4; README notes
 
 ## Session entries (newest at the bottom)
 
@@ -489,3 +489,17 @@ Update this file at the end of EVERY session and re-upload it to the Claude Proj
 - Key numbers found:
   - ESTIMATE (ceiling): review average +0.13 stars; about 32 extra repeat customers; about R$4,400 item revenue
 - Next session first task: Fri 25 Dec - Step 10b: finalise memo, export reports/business_memo.pdf
+
+### Fri 25 Dec 2026 - Day 26 - Step 10b: Final business memo
+- Hours spent: 1
+- Done:
+  - memo_charts.py: review score by delay bucket and revenue share by state, both checked against the log
+  - Replaced two dashboard screenshots with the new charts, removed the segment chart
+  - Two-page Word version ready (business_memo_2charts.docx)
+- To confirm:
+  - reports/business_memo.pdf exported from Word and exactly 2 pages
+  - Date and "Chart 2:" caption updated
+  - Commit and push succeeded
+- Blocked: none
+- Still open: screen recording; decision 100; resume bullet 4; README notes
+- Next session first task: Sat 26 Dec - README, then clean the repo
