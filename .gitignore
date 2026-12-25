@@ -227,3 +227,5 @@ data/raw/
 venv/
 __pycache__/
 .ipynb_checkpoints/
+docs/resume_draft_v1.md
+docs/progress_log.md
