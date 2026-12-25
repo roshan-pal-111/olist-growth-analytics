@@ -28,6 +28,9 @@ These are associations from historical data, not proof of cause.
 ### Delivery and sellers
 ![Delivery and seller performance page](dashboard/screenshots/page3_delivery_seller.png)
 
+Note: state and date slicers apply to Page 1. Several visuals on Pages 2 and 3
+use separate summary tables and are not filtered by them.
+
 ## Data
 
 - **Main:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce),
